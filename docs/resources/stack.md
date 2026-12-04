@@ -11,7 +11,7 @@ Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

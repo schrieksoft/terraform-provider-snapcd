@@ -11,19 +11,14 @@ Deprecated. This no longer has any effect and can be removed. A Module receives 
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_runner" "myrunner" {

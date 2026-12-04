@@ -11,7 +11,7 @@ Deprecated. Use the snapcd_namespace_secret data source, with the id the Stack h
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Organization.StackContributor`, `Organization.StackReader`, `Namespace.Contributor`, `Namespace.Owner`, `Namespace.Reader`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Namespace.Contributor`, `Namespace.Owner`, `Namespace.Reader`
 
 
 ## Example Usage

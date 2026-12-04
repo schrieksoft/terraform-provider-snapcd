@@ -11,19 +11,14 @@ Use this data source to access information about an existing Namesapce Param (Fr
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Organization.StackContributor`, `Organization.StackReader`, `Namespace.Contributor`, `Namespace.Owner`, `Namespace.Reader`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Namespace.Contributor`, `Namespace.Owner`, `Namespace.Reader`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 data "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 data "snapcd_namespace_input_from_literal" "myvar" {
   input_kind   = "Param"

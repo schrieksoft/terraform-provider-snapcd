@@ -11,7 +11,7 @@ Deprecated. Use snapcd_namespace_mission, with the id the Stack had as namespace
 
 ## Required permissions
 
-Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

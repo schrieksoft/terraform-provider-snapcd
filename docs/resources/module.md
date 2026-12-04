@@ -11,23 +11,18 @@ Manages a Module in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 data "snapcd_runner" "myrunner" {
   name = "myrunner"
 }
 
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 resource "snapcd_module" "mymodule" {

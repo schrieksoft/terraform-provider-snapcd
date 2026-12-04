@@ -11,7 +11,7 @@ Manages a module-scoped Mission in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Contributor`, `Module.Owner`
+Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Contributor`, `Module.Owner`
 
 
 ## Example Usage
@@ -21,13 +21,8 @@ data "snapcd_agent" "myagent" {
   name = "myagent"
 }
 
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 data "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_module" "mymodule" {

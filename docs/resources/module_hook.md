@@ -11,7 +11,7 @@ Manages a Module Hook in Snap CD. A hook is a shell script that runs before or a
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage

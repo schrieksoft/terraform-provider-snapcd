@@ -11,19 +11,14 @@ Manages a Namespace Additional Trigger Path in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 // A Namespace Additional Trigger Path joins the trigger watch set of every module in the

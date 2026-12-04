@@ -11,7 +11,7 @@ Deprecated. Use snapcd_namespace_integration_event, with the id the Stack had as
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

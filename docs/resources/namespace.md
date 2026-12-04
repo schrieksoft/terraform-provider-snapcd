@@ -11,19 +11,28 @@ Manages a Namespace in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
+// A Namespace at the top level.
+resource "snapcd_namespace" "mynamespace" {
+  name = "mynamespace"
 }
 
-resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+// A Namespace inside it. Modules here take their defaults, inputs and supplies from both.
+resource "snapcd_namespace" "payments" {
+  name                = "payments"
+  parent_namespace_id = snapcd_namespace.mynamespace.id
+}
+
+// A default that the Namespaces and Modules below may raise, but not lower.
+resource "snapcd_namespace" "production" {
+  name                                 = "production"
+  default_apply_approval_threshold     = 2
+  override_on_apply_approval_threshold = "OnlyStricter"
 }
 ```
 

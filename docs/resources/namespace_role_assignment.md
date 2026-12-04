@@ -17,13 +17,8 @@ Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Namespace.I
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "MyStack"
-}
-
 data "snapcd_namespace" "mynamespace" {
-  stack_id = data.snapcd_stack.mystack.id
-  name     = "MyNamespace"
+  name = "MyNamespace"
 }
 
 

@@ -1,10 +1,5 @@
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_runner" "myrunner" {
@@ -24,8 +19,7 @@ resource "snapcd_module" "mymodule" {
 // which provides an output called "some_output", you can set the input parameter "var.myvar" equal to the value stored in "some_output" as
 // follows:
 data "snapcd_namespace" "anothernamespace" {
-  name     = "anothernamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "anothernamespace"
 }
 
 data "snapcd_module" "anothermodule" {
