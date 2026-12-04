@@ -2,12 +2,12 @@
 page_title: "snapcd_module_input_from_namespace Resource - snapcd"
 subcategory: "Module Inputs"
 description: |-
-  Manages a Module Input (From Namespace) in Snap CD.
+  Deprecated. This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name. Manages a Module Input (From Namespace) in Snap CD.
 ---
 
 # snapcd_module_input_from_namespace (Resource)
 
-Manages a Module Input (From Namespace) in Snap CD.
+Deprecated. This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name. Manages a Module Input (From Namespace) in Snap CD.
 
 ## Required permissions
 

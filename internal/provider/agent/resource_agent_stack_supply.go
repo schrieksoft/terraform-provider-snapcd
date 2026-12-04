@@ -63,7 +63,8 @@ type agentStackSupplyModel struct {
 
 func (r *agentStackSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Agents --- Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["AgentStackSupply"],
+		MarkdownDescription: "Agents --- Deprecated. Use snapcd_agent_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["AgentStackSupply"],
+		DeprecationMessage:  "Use snapcd_agent_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

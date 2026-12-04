@@ -2,12 +2,12 @@
 page_title: "snapcd_stack_secret Data Source - snapcd"
 subcategory: "Secrets"
 description: |-
-  Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only.
+  Deprecated. Use the snapcd_namespace_secret data source, with the id the Stack had as namespace_id. Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only.
 ---
 
 # snapcd_stack_secret (Data Source)
 
-Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only.
+Deprecated. Use the snapcd_namespace_secret data source, with the id the Stack had as namespace_id. Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only.
 
 ## Required permissions
 

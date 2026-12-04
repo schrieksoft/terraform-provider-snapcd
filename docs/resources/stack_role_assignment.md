@@ -2,12 +2,12 @@
 page_title: "snapcd_stack_role_assignment Resource - snapcd"
 subcategory: "Role Assignments"
 description: |-
-  Manages a Stack Role Assignment in Snap CD.
+  Deprecated. Use snapcd_namespace_role_assignment, with the id the Stack had as namespace_id. A moved block keeps the assignment. The role NamespaceCreator is named NestedNamespaceCreator there. Manages a Stack Role Assignment in Snap CD.
 ---
 
 # snapcd_stack_role_assignment (Resource)
 
-Manages a Stack Role Assignment in Snap CD.
+Deprecated. Use snapcd_namespace_role_assignment, with the id the Stack had as namespace_id. A moved block keeps the assignment. The role NamespaceCreator is named NestedNamespaceCreator there. Manages a Stack Role Assignment in Snap CD.
 
 ## Required permissions
 

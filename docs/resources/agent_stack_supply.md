@@ -2,12 +2,12 @@
 page_title: "snapcd_agent_stack_supply Resource - snapcd"
 subcategory: "Agents"
 description: |-
-  Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions.
+  Deprecated. Use snapcd_agent_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions.
 ---
 
 # snapcd_agent_stack_supply (Resource)
 
-Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions.
+Deprecated. Use snapcd_agent_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Agent Stack Supply in Snap CD. Permits modules within the Stack to select this Agent for missions.
 
 ## Required permissions
 

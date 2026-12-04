@@ -2,12 +2,12 @@
 page_title: "snapcd_module_input_from_namespace Data Source - snapcd"
 subcategory: "Module Inputs"
 description: |-
-  Use this data source to access information about an existing Module Input (From Namespace) in Snap CD.
+  Deprecated. A Module no longer selects Namespace inputs, so there is nothing for this to look up in new configurations. Use this data source to access information about an existing Module Input (From Namespace) in Snap CD.
 ---
 
 # snapcd_module_input_from_namespace (Data Source)
 
-Use this data source to access information about an existing Module Input (From Namespace) in Snap CD.
+Deprecated. A Module no longer selects Namespace inputs, so there is nothing for this to look up in new configurations. Use this data source to access information about an existing Module Input (From Namespace) in Snap CD.
 
 ## Required permissions
 

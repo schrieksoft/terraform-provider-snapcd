@@ -2,12 +2,12 @@
 page_title: "snapcd_stack Resource - snapcd"
 subcategory: "Stacks"
 description: |-
-  Manages a Stack in Snap CD.
+  Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Manages a Stack in Snap CD.
 ---
 
 # snapcd_stack (Resource)
 
-Manages a Stack in Snap CD.
+Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Manages a Stack in Snap CD.
 
 ## Required permissions
 

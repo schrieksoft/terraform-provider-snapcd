@@ -2,12 +2,12 @@
 page_title: "snapcd_integration_stack_supply Resource - snapcd"
 subcategory: "Integrations"
 description: |-
-  Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack.
+  Deprecated. Use snapcd_integration_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack.
 ---
 
 # snapcd_integration_stack_supply (Resource)
 
-Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack.
+Deprecated. Use snapcd_integration_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack.
 
 ## Required permissions
 

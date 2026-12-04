@@ -64,7 +64,8 @@ func (d *stackSecretDataSource) Metadata(ctx context.Context, req datasource.Met
 
 func (d *stackSecretDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Secrets --- Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["StackSecret"],
+		MarkdownDescription: "Secrets --- Deprecated. Use the snapcd_namespace_secret data source, with the id the Stack had as namespace_id. Look up an existing Secret (Scoped to Stack) by name to obtain its ID. Returns name, ID and stack_id only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["StackSecret"],
+		DeprecationMessage:  "Use the snapcd_namespace_secret data source, with the id the Stack had as namespace_id.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:    true,

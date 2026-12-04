@@ -49,7 +49,7 @@ resource "snapcd_namespace_input_from_definition" "myparam" {
 
 ### Optional
 
-- `usage_mode` (String) Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'.
+- `usage_mode` (String, Deprecated) Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'.
 
 ### Read-Only
 

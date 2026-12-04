@@ -55,7 +55,8 @@ func (d *stackDataSource) Metadata(ctx context.Context, req datasource.MetadataR
 
 func (d *stackDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Stacks --- Look up an existing Stack by name to obtain its ID. Returns name and ID only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["Stack"],
+		MarkdownDescription: "Stacks --- Deprecated. Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level. Look up an existing Stack by name to obtain its ID. Returns name and ID only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["Stack"],
+		DeprecationMessage:  "Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:    true,

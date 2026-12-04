@@ -68,7 +68,8 @@ type moduleInputFromNamespaceModel struct {
 
 func (r *moduleInputFromNamespaceResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: `Module Inputs --- Manages a Module Input (From Namespace) in Snap CD.` + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["ModuleInputFromNamespace"],
+		MarkdownDescription: `Module Inputs --- Deprecated. This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name. Manages a Module Input (From Namespace) in Snap CD.` + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["ModuleInputFromNamespace"],
+		DeprecationMessage:  "This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

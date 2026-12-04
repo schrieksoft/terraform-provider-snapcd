@@ -2,12 +2,12 @@
 page_title: "snapcd_stack Data Source - snapcd"
 subcategory: "Stacks"
 description: |-
-  Look up an existing Stack by name to obtain its ID. Returns name and ID only.
+  Deprecated. Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level. Look up an existing Stack by name to obtain its ID. Returns name and ID only.
 ---
 
 # snapcd_stack (Data Source)
 
-Look up an existing Stack by name to obtain its ID. Returns name and ID only.
+Deprecated. Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level. Look up an existing Stack by name to obtain its ID. Returns name and ID only.
 
 ## Required permissions
 
