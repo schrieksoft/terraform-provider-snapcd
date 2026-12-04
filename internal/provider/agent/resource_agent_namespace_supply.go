@@ -266,3 +266,14 @@ func (r *agentNamespaceSupplyResource) ImportState(ctx context.Context, req reso
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*agentNamespaceSupplyResource)(nil)
+
+func (r *agentNamespaceSupplyResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack supply reached every Namespace in the Stack, so it is one that descendants inherit.
+		utils.MoveFrom("snapcd_agent_stack_supply", AgentStackSupplyResource(), func(from agentStackSupplyModel) agentNamespaceSupplyModel {
+			return agentNamespaceSupplyModel{Id: from.Id, NamespaceId: from.StackId, AgentId: from.AgentId, InheritedByDescendants: types.BoolValue(true)}
+		}),
+	}
+}

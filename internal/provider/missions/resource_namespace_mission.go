@@ -265,3 +265,13 @@ func (r *namespaceMissionResource) ImportState(ctx context.Context, req resource
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*namespaceMissionResource)(nil)
+
+func (r *namespaceMissionResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		utils.MoveFrom("snapcd_stack_mission", StackMissionResource(), func(from stackMissionModel) namespaceMissionModel {
+			return namespaceMissionModel{Id: from.Id, AgentId: from.AgentId, NamespaceId: from.StackId, MissionType: from.MissionType, SidecarName: from.SidecarName, IsDisabled: from.IsDisabled}
+		}),
+	}
+}

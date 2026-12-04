@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 )
 
 func TestAccResourceNamespace_Create(t *testing.T) {
@@ -143,6 +144,41 @@ func TestAccResourceNamespace_NewSettings(t *testing.T) {
 				ResourceName:      "snapcd_namespace.this",
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+// A moved block turns a Stack into the Namespace of the same id, without destroying anything.
+func TestAccResourceNamespace_MovedFromStack(t *testing.T) {
+	var id string
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: providerconfig.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providerconfig.ProviderConfig() + StackCreateConfig,
+				Check: resource.TestCheckResourceAttrWith("snapcd_stack.this", "id", func(value string) error {
+					id = value
+					return nil
+				}),
+			},
+			{
+				Config: providerconfig.ProviderConfig() + StackMovedToNamespaceConfig,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("snapcd_namespace.was_stack", plancheck.ResourceActionNoop),
+					},
+				},
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckNoResourceAttr("snapcd_namespace.was_stack", "parent_namespace_id"),
+					resource.TestCheckResourceAttrWith("snapcd_namespace.was_stack", "id", func(value string) error {
+						if value != id {
+							return fmt.Errorf("the Stack was not kept: id %s became %s", id, value)
+						}
+						return nil
+					}),
+				),
 			},
 		},
 	})

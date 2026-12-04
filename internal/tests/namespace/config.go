@@ -55,3 +55,14 @@ resource "snapcd_namespace" "this" {
   ignore_inherited_hooks                       = true
 }
 `)
+
+// StackCreateConfig after its Stack has been rewritten as a Namespace, with the move declared.
+var StackMovedToNamespaceConfig = providerconfig.AppendRandomString(`
+moved {
+  from = snapcd_stack.this
+  to   = snapcd_namespace.was_stack
+}
+
+resource "snapcd_namespace" "was_stack" {
+  name = "somevalue%s"
+}`)

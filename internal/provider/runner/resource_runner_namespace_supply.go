@@ -282,3 +282,14 @@ func (r *runnerNamespaceSupplyResource) ImportState(ctx context.Context, req res
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*runnerNamespaceSupplyResource)(nil)
+
+func (r *runnerNamespaceSupplyResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack supply reached every Namespace in the Stack, so it is one that descendants inherit.
+		utils.MoveFrom("snapcd_runner_stack_supply", RunnerStackSupplyResource(), func(from runnerStackSupplyModel) runnerNamespaceSupplyModel {
+			return runnerNamespaceSupplyModel{Id: from.Id, NamespaceId: from.StackId, RunnerId: from.RunnerId, InheritedByDescendants: types.BoolValue(true)}
+		}),
+	}
+}

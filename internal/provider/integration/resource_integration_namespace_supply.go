@@ -234,3 +234,14 @@ func (r *integrationNamespaceSupplyResource) ImportState(ctx context.Context, re
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*integrationNamespaceSupplyResource)(nil)
+
+func (r *integrationNamespaceSupplyResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack supply reached every Namespace in the Stack, so it is one that descendants inherit.
+		utils.MoveFrom("snapcd_integration_stack_supply", IntegrationStackSupplyResource(), func(from integrationStackSupplyModel) integrationNamespaceSupplyModel {
+			return integrationNamespaceSupplyModel{Id: from.Id, NamespaceId: from.StackId, IntegrationId: from.IntegrationId, InheritedByDescendants: types.BoolValue(true)}
+		}),
+	}
+}

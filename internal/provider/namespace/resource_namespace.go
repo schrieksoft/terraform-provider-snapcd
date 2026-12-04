@@ -3,6 +3,7 @@ package namespace
 import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
+	"terraform-provider-snapcd/internal/provider/stack"
 
 	"fmt"
 	"strings"
@@ -544,4 +545,21 @@ func settleParent(data *namespaceModel, result map[string]interface{}, namedBySt
 
 	data.StackId = types.StringNull()
 	data.ParentNamespaceId = parent
+}
+
+var _ resource.ResourceWithMoveState = (*namespaceResource)(nil)
+
+func (r *namespaceResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack is the Namespace of the same id with no parent.
+		utils.MoveFrom("snapcd_stack", stack.StackResource(), func(from stackState) namespaceModel {
+			return namespaceModel{Id: from.Id, Name: from.Name, TriggerBehaviourOnModified: from.TriggerBehaviourOnModified}
+		}),
+	}
+}
+
+type stackState struct {
+	Name                       types.String `tfsdk:"name"`
+	Id                         types.String `tfsdk:"id"`
+	TriggerBehaviourOnModified types.String `tfsdk:"trigger_behaviour_on_modified"`
 }
