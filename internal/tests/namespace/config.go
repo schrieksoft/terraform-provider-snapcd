@@ -24,7 +24,7 @@ var NamespaceNestedConfig = providerconfig.AppendRandomString(`
 resource "snapcd_namespace" "top" {
   name = "nestedtop%s"
 }
-
+`) + providerconfig.AppendRandomString(`
 resource "snapcd_namespace" "inner" {
   name                = "nestedinner%s"
   parent_namespace_id = snapcd_namespace.top.id
@@ -65,4 +65,8 @@ moved {
 
 resource "snapcd_namespace" "was_stack" {
   name = "somevalue%s"
+
+  // What a Stack did: its Modules' Outputs stay inside it unless they are supplied.
+  default_output_set_downstream_restriction = "All"
+  default_output_restriction_exemption      = "OwnNamespaceAndDescendants"
 }`)

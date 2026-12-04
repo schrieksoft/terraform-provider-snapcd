@@ -62,6 +62,8 @@ func TestAccResourceNamespace_Import(t *testing.T) {
 				ResourceName:      "snapcd_namespace.this",
 				ImportState:       true,
 				ImportStateVerify: true,
+				// An import records the parent as parent_namespace_id, whichever the configuration uses.
+				ImportStateVerifyIgnore: []string{"stack_id", "parent_namespace_id"},
 			},
 		},
 	})
@@ -150,6 +152,8 @@ func TestAccResourceNamespace_NewSettings(t *testing.T) {
 }
 
 // A moved block turns a Stack into the Namespace of the same id, without destroying anything.
+// The one change the plan then makes is the state migration threshold, which a Stack never had
+// and a Namespace defaults to 1.
 func TestAccResourceNamespace_MovedFromStack(t *testing.T) {
 	var id string
 
@@ -167,7 +171,7 @@ func TestAccResourceNamespace_MovedFromStack(t *testing.T) {
 				Config: providerconfig.ProviderConfig() + StackMovedToNamespaceConfig,
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
-						plancheck.ExpectResourceAction("snapcd_namespace.was_stack", plancheck.ResourceActionNoop),
+						plancheck.ExpectResourceAction("snapcd_namespace.was_stack", plancheck.ResourceActionUpdate),
 					},
 				},
 				Check: resource.ComposeTestCheckFunc(

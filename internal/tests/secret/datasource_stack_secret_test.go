@@ -17,7 +17,7 @@ func TestAccDataSourceStackSecret(t *testing.T) {
 				Config: providerconfig.ProviderConfig() + `
 
 data "snapcd_stack_secret" "this" {
-	name 	  = "debug"
+	name 	  = "debug-top-level"
     stack_id  = "99999999-9999-9999-9999-999999999999"
 }`,
 				Check: resource.ComposeTestCheckFunc(
