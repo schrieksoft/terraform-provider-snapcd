@@ -33,3 +33,29 @@ resource "snapcd_module" "three" {
   state_migration_approval_threshold     = 1
 }
 `)
+
+func moduleWithSwitch(line string) string {
+	return testdata.NamespaceCreateConfig + providerconfig.AppendRandomString(`
+
+data "snapcd_runner" "debug" {
+  name = "debug"
+}
+
+resource "snapcd_module" "this" {
+  name                          = "somevalue%s"
+  namespace_id                  = snapcd_namespace.this.id
+  runner_id                     = data.snapcd_runner.debug.id
+  source_url                    = "foo"
+  source_revision               = "main"
+  trigger_on_definition_changed = false
+  output_set_downstream_restriction = "SensitiveOnly"
+  output_restriction_exemption  = "OwnNamespace"
+  ignore_inherited_policies     = true
+  `+line+`
+}
+`)
+}
+
+// The same Module, with the hooks switch under its old name and under its current one.
+var ModuleOldSwitchNameConfig = moduleWithSwitch("ignore_namespace_hooks = true")
+var ModuleCurrentSwitchNameConfig = moduleWithSwitch("ignore_inherited_hooks = true")

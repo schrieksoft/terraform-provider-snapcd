@@ -40,3 +40,18 @@ resource "snapcd_namespace" "this" {
   default_apply_approval_threshold = 1
 }
 `)
+
+// A Namespace with one of each kind of setting this provider version added.
+var NamespaceNewSettingsConfig = providerconfig.AppendRandomString(`
+resource "snapcd_namespace" "this" {
+  name                                         = "newsettings%s"
+  default_apply_approval_threshold             = 2
+  override_on_apply_approval_threshold         = "OnlyStricter"
+  default_engine                               = "OpenTofu"
+  override_on_engine                           = "Forbidden"
+  default_output_set_downstream_restriction    = "SensitiveOnly"
+  default_output_restriction_exemption         = "OwnNamespace"
+  override_on_output_set_downstream_restriction = "Forbidden"
+  ignore_inherited_hooks                       = true
+}
+`)

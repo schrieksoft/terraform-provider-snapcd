@@ -1,6 +1,7 @@
 package integration
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
 
 	"fmt"
@@ -57,9 +58,10 @@ func (r *integrationNamespaceSupplyResource) Metadata(ctx context.Context, req r
 
 // ! Category: Integration
 type integrationNamespaceSupplyModel struct {
-	Id            types.String `tfsdk:"id"`
-	NamespaceId   types.String `tfsdk:"namespace_id"`
-	IntegrationId types.String `tfsdk:"integration_id"`
+	Id                     types.String `tfsdk:"id"`
+	NamespaceId            types.String `tfsdk:"namespace_id"`
+	IntegrationId          types.String `tfsdk:"integration_id"`
+	InheritedByDescendants types.Bool   `tfsdk:"inherited_by_descendants"`
 }
 
 func (r *integrationNamespaceSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -76,6 +78,12 @@ func (r *integrationNamespaceSupplyResource) Schema(ctx context.Context, req res
 			"namespace_id": schema.StringAttribute{
 				Required:    true,
 				Description: openapidocs.IntegrationNamespaceSupplyCreateDto_NamespaceId,
+			},
+			"inherited_by_descendants": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.IntegrationNamespaceSupplyCreateDto_InheritedByDescendants,
+				Default:     booldefault.StaticBool(false),
 			},
 			"integration_id": schema.StringAttribute{
 				Required:    true,

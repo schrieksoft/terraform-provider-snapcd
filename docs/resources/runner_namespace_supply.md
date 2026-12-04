@@ -44,6 +44,10 @@ resource "snapcd_runner_namespace_supply" "myrunner_mynamespace" {
 - `namespace_id` (String) ID of the Namespace to which the Runner is assigned.
 - `runner_id` (String) ID of the Runner that is assigned to the Namespace.
 
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
+
 ### Read-Only
 
 - `id` (String) Unique ID of the Runner Namespace Supply.

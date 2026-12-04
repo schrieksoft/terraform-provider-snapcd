@@ -123,3 +123,27 @@ func TestAccResourceNamespace_StackIdToParentNamespaceId(t *testing.T) {
 		},
 	})
 }
+
+func TestAccResourceNamespace_NewSettings(t *testing.T) {
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: providerconfig.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providerconfig.ProviderConfig() + NamespaceNewSettingsConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "override_on_apply_approval_threshold", "OnlyStricter"),
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "override_on_engine", "Forbidden"),
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "default_output_set_downstream_restriction", "SensitiveOnly"),
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "default_output_restriction_exemption", "OwnNamespace"),
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "ignore_inherited_hooks", "true"),
+					resource.TestCheckResourceAttr("snapcd_namespace.this", "ignore_inherited_flags", "false"),
+				),
+			},
+			{
+				ResourceName:      "snapcd_namespace.this",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}

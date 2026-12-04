@@ -70,6 +70,10 @@ resource "snapcd_output_set_namespace_supply" "producer_to_consumers" {
 - `consuming_namespace_id` (String) ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`.
 - `module_id` (String) ID of the Module whose Output Set is supplied.
 
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
+
 ### Read-Only
 
 - `id` (String) Unique ID of the OutputSetNamespaceSupply.

@@ -72,6 +72,10 @@ resource "snapcd_output_namespace_supply" "vpc_id_to_consumers" {
 - `module_id` (String) ID of the Module that produces the Output.
 - `output_name` (String) Name of the Output being supplied.
 
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
+
 ### Read-Only
 
 - `id` (String) Unique ID of the OutputNamespaceSupply.

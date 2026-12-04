@@ -1,6 +1,7 @@
 package agent
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
 
 	"fmt"
@@ -56,9 +57,10 @@ func (r *agentNamespaceSupplyResource) Metadata(ctx context.Context, req resourc
 }
 
 type agentNamespaceSupplyModel struct {
-	Id          types.String `tfsdk:"id"`
-	NamespaceId types.String `tfsdk:"namespace_id"`
-	AgentId     types.String `tfsdk:"agent_id"`
+	Id                     types.String `tfsdk:"id"`
+	NamespaceId            types.String `tfsdk:"namespace_id"`
+	AgentId                types.String `tfsdk:"agent_id"`
+	InheritedByDescendants types.Bool   `tfsdk:"inherited_by_descendants"`
 }
 
 func (r *agentNamespaceSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -75,6 +77,12 @@ func (r *agentNamespaceSupplyResource) Schema(ctx context.Context, req resource.
 			"namespace_id": schema.StringAttribute{
 				Required:    true,
 				Description: openapidocs.AgentNamespaceSupplyCreateDto_NamespaceId,
+			},
+			"inherited_by_descendants": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.AgentNamespaceSupplyCreateDto_InheritedByDescendants,
+				Default:     booldefault.StaticBool(false),
 			},
 			"agent_id": schema.StringAttribute{
 				Required:    true,
