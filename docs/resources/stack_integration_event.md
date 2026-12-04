@@ -11,7 +11,7 @@ Manages a stack-scoped Integration Event in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`
+Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

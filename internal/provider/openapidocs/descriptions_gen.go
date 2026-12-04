@@ -38,8 +38,9 @@ const (
 	AgentModuleSupplyUpdateDto_ModuleId = "ID of the Module to which the Agent is assigned."
 
 	// AgentNamespaceSupplyCreateDto
-	AgentNamespaceSupplyCreateDto_AgentId     = "ID of the Agent that is assigned to the Namespace."
-	AgentNamespaceSupplyCreateDto_NamespaceId = "ID of the Namespace to which the Agent is assigned."
+	AgentNamespaceSupplyCreateDto_AgentId                = "ID of the Agent that is assigned to the Namespace."
+	AgentNamespaceSupplyCreateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	AgentNamespaceSupplyCreateDto_NamespaceId            = "ID of the Namespace to which the Agent is assigned."
 
 	// AgentNamespaceSupplyMetadataReadDto
 	AgentNamespaceSupplyMetadataReadDto_AgentId     = "Agent Id of the Agent Namespace Supply."
@@ -47,14 +48,16 @@ const (
 	AgentNamespaceSupplyMetadataReadDto_NamespaceId = "Namespace Id of the Agent Namespace Supply."
 
 	// AgentNamespaceSupplyReadDto
-	AgentNamespaceSupplyReadDto_AgentId     = "ID of the Agent that is assigned to the Namespace."
-	AgentNamespaceSupplyReadDto_Id          = "Unique ID of the Agent Namespace Supply."
-	AgentNamespaceSupplyReadDto_NamespaceId = "ID of the Namespace to which the Agent is assigned."
+	AgentNamespaceSupplyReadDto_AgentId                = "ID of the Agent that is assigned to the Namespace."
+	AgentNamespaceSupplyReadDto_Id                     = "Unique ID of the Agent Namespace Supply."
+	AgentNamespaceSupplyReadDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	AgentNamespaceSupplyReadDto_NamespaceId            = "ID of the Namespace to which the Agent is assigned."
 
 	// AgentNamespaceSupplyUpdateDto
-	AgentNamespaceSupplyUpdateDto_AgentId     = "ID of the Agent that is assigned to the Namespace."
-	AgentNamespaceSupplyUpdateDto_Id          = "Unique ID of the Agent Namespace Supply."
-	AgentNamespaceSupplyUpdateDto_NamespaceId = "ID of the Namespace to which the Agent is assigned."
+	AgentNamespaceSupplyUpdateDto_AgentId                = "ID of the Agent that is assigned to the Namespace."
+	AgentNamespaceSupplyUpdateDto_Id                     = "Unique ID of the Agent Namespace Supply."
+	AgentNamespaceSupplyUpdateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	AgentNamespaceSupplyUpdateDto_NamespaceId            = "ID of the Namespace to which the Agent is assigned."
 
 	// AgentReadDto
 	AgentReadDto_AllowMultipleInstances = "Setting this to 'true' allows you to connect multiple instances of this Agent simultaneously."
@@ -191,8 +194,9 @@ const (
 	IntegrationModuleSupplyUpdateDto_ModuleId      = "ID of the Module the integration is supplied to."
 
 	// IntegrationNamespaceSupplyCreateDto
-	IntegrationNamespaceSupplyCreateDto_IntegrationId = "ID of the Integration that is supplied to the Namespace."
-	IntegrationNamespaceSupplyCreateDto_NamespaceId   = "ID of the Namespace the integration is supplied to."
+	IntegrationNamespaceSupplyCreateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	IntegrationNamespaceSupplyCreateDto_IntegrationId          = "ID of the Integration that is supplied to the Namespace."
+	IntegrationNamespaceSupplyCreateDto_NamespaceId            = "ID of the Namespace the integration is supplied to."
 
 	// IntegrationNamespaceSupplyMetadataReadDto
 	IntegrationNamespaceSupplyMetadataReadDto_Id            = "Unique ID of the Integration Namespace Supply."
@@ -200,14 +204,16 @@ const (
 	IntegrationNamespaceSupplyMetadataReadDto_NamespaceId   = "Namespace Id of the Integration Namespace Supply."
 
 	// IntegrationNamespaceSupplyReadDto
-	IntegrationNamespaceSupplyReadDto_Id            = "Unique ID of the Integration Namespace Supply."
-	IntegrationNamespaceSupplyReadDto_IntegrationId = "ID of the Integration that is supplied to the Namespace."
-	IntegrationNamespaceSupplyReadDto_NamespaceId   = "ID of the Namespace the integration is supplied to."
+	IntegrationNamespaceSupplyReadDto_Id                     = "Unique ID of the Integration Namespace Supply."
+	IntegrationNamespaceSupplyReadDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	IntegrationNamespaceSupplyReadDto_IntegrationId          = "ID of the Integration that is supplied to the Namespace."
+	IntegrationNamespaceSupplyReadDto_NamespaceId            = "ID of the Namespace the integration is supplied to."
 
 	// IntegrationNamespaceSupplyUpdateDto
-	IntegrationNamespaceSupplyUpdateDto_Id            = "Unique ID of the Integration Namespace Supply."
-	IntegrationNamespaceSupplyUpdateDto_IntegrationId = "ID of the Integration that is supplied to the Namespace."
-	IntegrationNamespaceSupplyUpdateDto_NamespaceId   = "ID of the Namespace the integration is supplied to."
+	IntegrationNamespaceSupplyUpdateDto_Id                     = "Unique ID of the Integration Namespace Supply."
+	IntegrationNamespaceSupplyUpdateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	IntegrationNamespaceSupplyUpdateDto_IntegrationId          = "ID of the Integration that is supplied to the Namespace."
+	IntegrationNamespaceSupplyUpdateDto_NamespaceId            = "ID of the Namespace the integration is supplied to."
 
 	// IntegrationReadDto
 	IntegrationReadDto_Enabled                = "Whether the integration is enabled."
@@ -250,11 +256,11 @@ const (
 	IntegrationStackSupplyUpdateDto_StackId       = "ID of the Stack the integration is supplied to."
 
 	// IntegrationSupplyCreateDto
-	IntegrationSupplyCreateDto_ScopeId = "ID of the Stack, Namespace or Module the Integration is supplied to."
+	IntegrationSupplyCreateDto_ScopeId = "ID of the Namespace or Module the Integration is supplied to."
 
 	// IntegrationSupplyDto
 	IntegrationSupplyDto_Id      = "Unique ID of the Integration Supply."
-	IntegrationSupplyDto_ScopeId = "ID of the Stack, Namespace or Module the Integration is supplied to."
+	IntegrationSupplyDto_ScopeId = "ID of the Namespace or Module the Integration is supplied to."
 
 	// IntegrationTestResult
 	IntegrationTestResult_Error   = "Error message when the test failed; null on success."
@@ -293,12 +299,20 @@ const (
 	ModuleCreateDto_DriftCheckIntervalMinutes          = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. Setting this will override any default value set on the Module's parent Namespace."
 	ModuleCreateDto_Engine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. Setting this will override any default value set on the Module's parent Namespace."
 	ModuleCreateDto_Hold                               = "On create only: hold the new Module out of deployment for a client still configuring it (the provider, during an apply), which keeps the hold alive with heartbeats. Unset, the Module is not held. Never returned."
-	ModuleCreateDto_IgnoreNamespaceExtraFiles          = "If this is set to true, any Extra Files that have been set on Namespace level will not be used on this specific Module."
-	ModuleCreateDto_IgnoreNamespaceFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) that have been set on Namespace level will not be used on this specific Module."
-	ModuleCreateDto_IgnoreNamespaceHooks               = "If this is set to true, any Hooks set on Namespace level will not be used on this specific Module."
+	ModuleCreateDto_IgnoreInheritedExtraFiles          = "If this is set to true, any Extra Files inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleCreateDto_IgnoreInheritedFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleCreateDto_IgnoreInheritedHooks               = "If this is set to true, any Hooks inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleCreateDto_IgnoreInheritedIntegrationEvents   = "If this is set to true, any Integration Events inherited from this Module's Namespaces will not fire for this specific Module."
+	ModuleCreateDto_IgnoreInheritedMissions            = "If this is set to true, any Missions inherited from this Module's Namespaces will not match this specific Module."
+	ModuleCreateDto_IgnoreInheritedPolicies            = "If this is set to true, any Policies inherited from this Module's Namespaces will not be evaluated on this specific Module."
+	ModuleCreateDto_IgnoreInheritedTriggerPaths        = "If this is set to true, any Additional Trigger Paths inherited from this Module's Namespaces will not apply to this specific Module."
+	ModuleCreateDto_IgnoreNamespaceExtraFiles          = "Deprecated. Use `ignoreInheritedExtraFiles`. Where this is sent it is used in place of that field. Never returned."
+	ModuleCreateDto_IgnoreNamespaceFlags               = "Deprecated. Use `ignoreInheritedFlags`. Where this is sent it is used in place of that field. Never returned."
+	ModuleCreateDto_IgnoreNamespaceHooks               = "Deprecated. Use `ignoreInheritedHooks`. Where this is sent it is used in place of that field. Never returned."
 	ModuleCreateDto_Name                               = "Name of the Module. Must be unique in combination with `namespace_id`."
 	ModuleCreateDto_NamespaceId                        = "ID of the Module's parent Namespace."
-	ModuleCreateDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to let any Module in the Stack read them. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
+	ModuleCreateDto_OutputRestrictionExemption         = "Who the restriction does not apply to. 'OwnNamespace' exempts consumers in this Module's Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Leave unset to take the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	ModuleCreateDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to take the value from the Namespaces above it. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
 	ModuleCreateDto_RunnerId                           = "ID of the Runner that will receive the instructions when triggering a deployment on this Module."
 	ModuleCreateDto_RunnerInstanceName                 = "Name a specific runner instance to select (should unique identify the the instance). Use this if you have enabled multiple instances on your runner, but want all jobs for this Module to go to a specific instance."
 	ModuleCreateDto_SourceRevision                     = "Remote revision (e.g. version number, branch, commit or tag) where the source module code is found."
@@ -307,7 +321,7 @@ const (
 	ModuleCreateDto_SourceType                         = "The type of remote module store that the source module code should be retrieved from. Must be one of 'Git' or 'Registry'"
 	ModuleCreateDto_SourceUrl                          = "Remote URL where the source module code is found."
 	ModuleCreateDto_StateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. Setting this will override any default value set on the Module's parent Namespace. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	ModuleCreateDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace (including Inputs and Extra Files) or Stack. Note however that Namespace and Stack changes are not notified by default. This behaviour can be changed in `snapcd_namespace` and `snapcd_stack` resource definitions."
+	ModuleCreateDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace or a Namespace above it (including Inputs and Extra Files). Note however that Namespace changes are not notified by default. This behaviour can be changed in the `snapcd_namespace` resource definition."
 	ModuleCreateDto_TriggerOnSourceChanged             = "Defaults to 'true'. If 'true', the Module will automatically be applied when the source it is referencing has changed. For example, if tracking a Git branch: a new commit would constitute a change."
 	ModuleCreateDto_TriggerOnSourceChangedNotification = "Defaults to 'false'. If 'true', the Module will automatically be applied when the 'api/Hooks/SourceChanged' endpoint is called for this Module. Use this if you want to use external tooling to inform Snap CD that a source has been changed. Consider setting `trigger_on_definition_changed` to 'false' when setting `trigger_on_definition_changed_hook` to 'true'"
 	ModuleCreateDto_TriggerOnUpstreamOutputChanged     = "Defaults to 'true'. If 'true', the Module will automatically be applied when any Outputs from other Modules that it references as Inputs (Param or Env Var) have changed."
@@ -344,14 +358,14 @@ const (
 	ModuleHoldHeartbeatRequestDto_HeartbeatIntervalSeconds = "How often the client sends a heartbeat; when unset the server's default is used. Kept within the server's limits."
 	ModuleHoldHeartbeatRequestDto_ModuleIds                = "Every Module the client is holding; those not yet held are held now."
 	ModuleHoldHeartbeatRequestDto_NamespaceIds             = "Every Namespace the client is holding, which holds every Module in it; those not yet held are held now."
-	ModuleHoldHeartbeatRequestDto_StackIds                 = "Every Stack the client is holding, which holds every Module in its Namespaces; those not yet held are held now."
+	ModuleHoldHeartbeatRequestDto_StackIds                 = "Deprecated. Use `namespaceIds` with the id of the top-level Namespace. Every Stack the client is holding, which holds every Module in its Namespaces; those not yet held are held now."
 
 	// ModuleHoldHeartbeatResponseDto
 	ModuleHoldHeartbeatResponseDto_EffectiveExpirySeconds            = "How long each hold lasts after this heartbeat, after the server's limits are applied."
 	ModuleHoldHeartbeatResponseDto_EffectiveHeartbeatIntervalSeconds = "The interval the client must send heartbeats at, after the server's limits are applied."
 	ModuleHoldHeartbeatResponseDto_NotHeldModuleIds                  = "Modules that could not be held: the caller may not update them."
 	ModuleHoldHeartbeatResponseDto_NotHeldNamespaceIds               = "Namespaces that could not be held: the caller may not update them."
-	ModuleHoldHeartbeatResponseDto_NotHeldStackIds                   = "Stacks that could not be held: the caller may not update them."
+	ModuleHoldHeartbeatResponseDto_NotHeldStackIds                   = "Deprecated, with `stackIds` on the request. Stacks that could not be held: the caller may not update them."
 	ModuleHoldHeartbeatResponseDto_Warning                           = "Set when the server's limits changed the requested heartbeat interval or buffer, saying what was applied and why."
 
 	// ModuleHoldTimingDto
@@ -383,20 +397,20 @@ const (
 	ModuleHookUpdateDto_Task     = "The lifecycle task this hook applies to. Must be one of 'Init', 'Plan', 'PlanDestroy', 'Apply', 'Destroy', 'Output', 'Validate'."
 
 	// ModuleInputFromDefinitionCreateDto
-	ModuleInputFromDefinitionCreateDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	ModuleInputFromDefinitionCreateDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	ModuleInputFromDefinitionCreateDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromDefinitionCreateDto_ModuleId       = "ID of the Module Input's parent Module."
 	ModuleInputFromDefinitionCreateDto_Name           = "Name of the Module Input. Must be unique in combination with `moduleId`."
 
 	// ModuleInputFromDefinitionReadDto
-	ModuleInputFromDefinitionReadDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	ModuleInputFromDefinitionReadDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	ModuleInputFromDefinitionReadDto_Id             = "Unique ID of the Module Input (From Definition)."
 	ModuleInputFromDefinitionReadDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromDefinitionReadDto_ModuleId       = "ID of the Module Input's parent Module."
 	ModuleInputFromDefinitionReadDto_Name           = "Name of the Module Input. Must be unique in combination with `moduleId`."
 
 	// ModuleInputFromDefinitionUpdateDto
-	ModuleInputFromDefinitionUpdateDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	ModuleInputFromDefinitionUpdateDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	ModuleInputFromDefinitionUpdateDto_Id             = "Unique ID of the Module Input (From Definition)."
 	ModuleInputFromDefinitionUpdateDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromDefinitionUpdateDto_ModuleId       = "ID of the Module Input's parent Module."
@@ -429,21 +443,21 @@ const (
 	ModuleInputFromNamespaceCreateDto_InputKind        = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromNamespaceCreateDto_ModuleId         = "ID of the Module Input's parent Module."
 	ModuleInputFromNamespaceCreateDto_Name             = "Name of the Module Input. Must be unique in combination with `moduleId`."
-	ModuleInputFromNamespaceCreateDto_NamespaceInputId = "Id of the Namespace Input to pull take as input."
+	ModuleInputFromNamespaceCreateDto_NamespaceInputId = "Id of a Namespace Input. No longer has any effect: a Module receives every input declared on its Namespace and on the Namespaces above it, under the input's own name, without selecting it. Accepted and stored so that existing clients keep working."
 
 	// ModuleInputFromNamespaceReadDto
 	ModuleInputFromNamespaceReadDto_Id               = "Unique ID of the Module Input (From Namespace)."
 	ModuleInputFromNamespaceReadDto_InputKind        = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromNamespaceReadDto_ModuleId         = "ID of the Module Input's parent Module."
 	ModuleInputFromNamespaceReadDto_Name             = "Name of the Module Input. Must be unique in combination with `moduleId`."
-	ModuleInputFromNamespaceReadDto_NamespaceInputId = "Id of the Namespace Input to pull take as input."
+	ModuleInputFromNamespaceReadDto_NamespaceInputId = "Id of a Namespace Input. No longer has any effect: a Module receives every input declared on its Namespace and on the Namespaces above it, under the input's own name, without selecting it. Accepted and stored so that existing clients keep working."
 
 	// ModuleInputFromNamespaceUpdateDto
 	ModuleInputFromNamespaceUpdateDto_Id               = "Unique ID of the Module Input (From Namespace)."
 	ModuleInputFromNamespaceUpdateDto_InputKind        = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	ModuleInputFromNamespaceUpdateDto_ModuleId         = "ID of the Module Input's parent Module."
 	ModuleInputFromNamespaceUpdateDto_Name             = "Name of the Module Input. Must be unique in combination with `moduleId`."
-	ModuleInputFromNamespaceUpdateDto_NamespaceInputId = "Id of the Namespace Input to pull take as input."
+	ModuleInputFromNamespaceUpdateDto_NamespaceInputId = "Id of a Namespace Input. No longer has any effect: a Module receives every input declared on its Namespace and on the Namespaces above it, under the input's own name, without selecting it. Accepted and stored so that existing clients keep working."
 
 	// ModuleInputFromOutputCreateDto
 	ModuleInputFromOutputCreateDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
@@ -515,6 +529,23 @@ const (
 	ModuleInputMetadataReadDto_Id       = "Unique ID of the Module Input."
 	ModuleInputMetadataReadDto_ModuleId = "ID of the Module this Module Input belongs to."
 	ModuleInputMetadataReadDto_Name     = "Name of the Module Input."
+
+	// ModuleInputUnsetCreateDto
+	ModuleInputUnsetCreateDto_InputKind = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	ModuleInputUnsetCreateDto_ModuleId  = "ID of the Module Input's parent Module."
+	ModuleInputUnsetCreateDto_Name      = "Name of the Module Input. Must be unique in combination with `moduleId`."
+
+	// ModuleInputUnsetReadDto
+	ModuleInputUnsetReadDto_Id        = "Unique ID of the Module Input (From Literal)."
+	ModuleInputUnsetReadDto_InputKind = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	ModuleInputUnsetReadDto_ModuleId  = "ID of the Module Input's parent Module."
+	ModuleInputUnsetReadDto_Name      = "Name of the Module Input. Must be unique in combination with `moduleId`."
+
+	// ModuleInputUnsetUpdateDto
+	ModuleInputUnsetUpdateDto_Id        = "Unique ID of the Module Input (From Literal)."
+	ModuleInputUnsetUpdateDto_InputKind = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	ModuleInputUnsetUpdateDto_ModuleId  = "ID of the Module Input's parent Module."
+	ModuleInputUnsetUpdateDto_Name      = "Name of the Module Input. Must be unique in combination with `moduleId`."
 
 	// ModuleIntegrationEventCreateDto
 	ModuleIntegrationEventCreateDto_Filter        = "Optional filter expression."
@@ -801,12 +832,20 @@ const (
 	ModuleReadDto_Engine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. Setting this will override any default value set on the Module's parent Namespace."
 	ModuleReadDto_Hold                               = "On create only: hold the new Module out of deployment for a client still configuring it (the provider, during an apply), which keeps the hold alive with heartbeats. Unset, the Module is not held. Never returned."
 	ModuleReadDto_Id                                 = "Unique ID of the Module."
-	ModuleReadDto_IgnoreNamespaceExtraFiles          = "If this is set to true, any Extra Files that have been set on Namespace level will not be used on this specific Module."
-	ModuleReadDto_IgnoreNamespaceFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) that have been set on Namespace level will not be used on this specific Module."
-	ModuleReadDto_IgnoreNamespaceHooks               = "If this is set to true, any Hooks set on Namespace level will not be used on this specific Module."
+	ModuleReadDto_IgnoreInheritedExtraFiles          = "If this is set to true, any Extra Files inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleReadDto_IgnoreInheritedFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleReadDto_IgnoreInheritedHooks               = "If this is set to true, any Hooks inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleReadDto_IgnoreInheritedIntegrationEvents   = "If this is set to true, any Integration Events inherited from this Module's Namespaces will not fire for this specific Module."
+	ModuleReadDto_IgnoreInheritedMissions            = "If this is set to true, any Missions inherited from this Module's Namespaces will not match this specific Module."
+	ModuleReadDto_IgnoreInheritedPolicies            = "If this is set to true, any Policies inherited from this Module's Namespaces will not be evaluated on this specific Module."
+	ModuleReadDto_IgnoreInheritedTriggerPaths        = "If this is set to true, any Additional Trigger Paths inherited from this Module's Namespaces will not apply to this specific Module."
+	ModuleReadDto_IgnoreNamespaceExtraFiles          = "Deprecated. Use `ignoreInheritedExtraFiles`. Where this is sent it is used in place of that field. Never returned."
+	ModuleReadDto_IgnoreNamespaceFlags               = "Deprecated. Use `ignoreInheritedFlags`. Where this is sent it is used in place of that field. Never returned."
+	ModuleReadDto_IgnoreNamespaceHooks               = "Deprecated. Use `ignoreInheritedHooks`. Where this is sent it is used in place of that field. Never returned."
 	ModuleReadDto_Name                               = "Name of the Module. Must be unique in combination with `namespace_id`."
 	ModuleReadDto_NamespaceId                        = "ID of the Module's parent Namespace."
-	ModuleReadDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to let any Module in the Stack read them. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
+	ModuleReadDto_OutputRestrictionExemption         = "Who the restriction does not apply to. 'OwnNamespace' exempts consumers in this Module's Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Leave unset to take the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	ModuleReadDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to take the value from the Namespaces above it. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
 	ModuleReadDto_RunnerId                           = "ID of the Runner that will receive the instructions when triggering a deployment on this Module."
 	ModuleReadDto_RunnerInstanceName                 = "Name a specific runner instance to select (should unique identify the the instance). Use this if you have enabled multiple instances on your runner, but want all jobs for this Module to go to a specific instance."
 	ModuleReadDto_SourceRevision                     = "Remote revision (e.g. version number, branch, commit or tag) where the source module code is found."
@@ -815,7 +854,7 @@ const (
 	ModuleReadDto_SourceType                         = "The type of remote module store that the source module code should be retrieved from. Must be one of 'Git' or 'Registry'"
 	ModuleReadDto_SourceUrl                          = "Remote URL where the source module code is found."
 	ModuleReadDto_StateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. Setting this will override any default value set on the Module's parent Namespace. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	ModuleReadDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace (including Inputs and Extra Files) or Stack. Note however that Namespace and Stack changes are not notified by default. This behaviour can be changed in `snapcd_namespace` and `snapcd_stack` resource definitions."
+	ModuleReadDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace or a Namespace above it (including Inputs and Extra Files). Note however that Namespace changes are not notified by default. This behaviour can be changed in the `snapcd_namespace` resource definition."
 	ModuleReadDto_TriggerOnSourceChanged             = "Defaults to 'true'. If 'true', the Module will automatically be applied when the source it is referencing has changed. For example, if tracking a Git branch: a new commit would constitute a change."
 	ModuleReadDto_TriggerOnSourceChangedNotification = "Defaults to 'false'. If 'true', the Module will automatically be applied when the 'api/Hooks/SourceChanged' endpoint is called for this Module. Use this if you want to use external tooling to inform Snap CD that a source has been changed. Consider setting `trigger_on_definition_changed` to 'false' when setting `trigger_on_definition_changed_hook` to 'true'"
 	ModuleReadDto_TriggerOnUpstreamOutputChanged     = "Defaults to 'true'. If 'true', the Module will automatically be applied when any Outputs from other Modules that it references as Inputs (Param or Env Var) have changed."
@@ -1013,12 +1052,20 @@ const (
 	ModuleUpdateDto_Engine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. Setting this will override any default value set on the Module's parent Namespace."
 	ModuleUpdateDto_Hold                               = "On create only: hold the new Module out of deployment for a client still configuring it (the provider, during an apply), which keeps the hold alive with heartbeats. Unset, the Module is not held. Never returned."
 	ModuleUpdateDto_Id                                 = "Unique ID of the Module."
-	ModuleUpdateDto_IgnoreNamespaceExtraFiles          = "If this is set to true, any Extra Files that have been set on Namespace level will not be used on this specific Module."
-	ModuleUpdateDto_IgnoreNamespaceFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) that have been set on Namespace level will not be used on this specific Module."
-	ModuleUpdateDto_IgnoreNamespaceHooks               = "If this is set to true, any Hooks set on Namespace level will not be used on this specific Module."
+	ModuleUpdateDto_IgnoreInheritedExtraFiles          = "If this is set to true, any Extra Files inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleUpdateDto_IgnoreInheritedFlags               = "If this is set to true, any Flags (Terraform Flags, Terraform Array Flags, Pulumi Flags, Pulumi Array Flags) inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleUpdateDto_IgnoreInheritedHooks               = "If this is set to true, any Hooks inherited from this Module's Namespaces will not be used on this specific Module."
+	ModuleUpdateDto_IgnoreInheritedIntegrationEvents   = "If this is set to true, any Integration Events inherited from this Module's Namespaces will not fire for this specific Module."
+	ModuleUpdateDto_IgnoreInheritedMissions            = "If this is set to true, any Missions inherited from this Module's Namespaces will not match this specific Module."
+	ModuleUpdateDto_IgnoreInheritedPolicies            = "If this is set to true, any Policies inherited from this Module's Namespaces will not be evaluated on this specific Module."
+	ModuleUpdateDto_IgnoreInheritedTriggerPaths        = "If this is set to true, any Additional Trigger Paths inherited from this Module's Namespaces will not apply to this specific Module."
+	ModuleUpdateDto_IgnoreNamespaceExtraFiles          = "Deprecated. Use `ignoreInheritedExtraFiles`. Where this is sent it is used in place of that field. Never returned."
+	ModuleUpdateDto_IgnoreNamespaceFlags               = "Deprecated. Use `ignoreInheritedFlags`. Where this is sent it is used in place of that field. Never returned."
+	ModuleUpdateDto_IgnoreNamespaceHooks               = "Deprecated. Use `ignoreInheritedHooks`. Where this is sent it is used in place of that field. Never returned."
 	ModuleUpdateDto_Name                               = "Name of the Module. Must be unique in combination with `namespace_id`."
 	ModuleUpdateDto_NamespaceId                        = "ID of the Module's parent Namespace."
-	ModuleUpdateDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to let any Module in the Stack read them. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
+	ModuleUpdateDto_OutputRestrictionExemption         = "Who the restriction does not apply to. 'OwnNamespace' exempts consumers in this Module's Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Leave unset to take the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	ModuleUpdateDto_OutputSetDownstreamRestriction     = "Withholds this Module's Outputs from downstream Modules unless they are explicitly supplied. Leave unset to take the value from the Namespaces above it. 'All' withholds every Output; 'SensitiveOnly' withholds only the secret ones. Must be one of 'All', 'SensitiveOnly'."
 	ModuleUpdateDto_RunnerId                           = "ID of the Runner that will receive the instructions when triggering a deployment on this Module."
 	ModuleUpdateDto_RunnerInstanceName                 = "Name a specific runner instance to select (should unique identify the the instance). Use this if you have enabled multiple instances on your runner, but want all jobs for this Module to go to a specific instance."
 	ModuleUpdateDto_SourceRevision                     = "Remote revision (e.g. version number, branch, commit or tag) where the source module code is found."
@@ -1027,7 +1074,7 @@ const (
 	ModuleUpdateDto_SourceType                         = "The type of remote module store that the source module code should be retrieved from. Must be one of 'Git' or 'Registry'"
 	ModuleUpdateDto_SourceUrl                          = "Remote URL where the source module code is found."
 	ModuleUpdateDto_StateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. Setting this will override any default value set on the Module's parent Namespace. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	ModuleUpdateDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace (including Inputs and Extra Files) or Stack. Note however that Namespace and Stack changes are not notified by default. This behaviour can be changed in `snapcd_namespace` and `snapcd_stack` resource definitions."
+	ModuleUpdateDto_TriggerOnDefinitionChanged         = "Defaults to 'true'. If 'true', the Module will automatically be applied when its definition changes. A definition change results from fields on the Module itself, on any of its Inputs (Param or Env Var) or Extra Files being altered. So too changes to its Namespace or a Namespace above it (including Inputs and Extra Files). Note however that Namespace changes are not notified by default. This behaviour can be changed in the `snapcd_namespace` resource definition."
 	ModuleUpdateDto_TriggerOnSourceChanged             = "Defaults to 'true'. If 'true', the Module will automatically be applied when the source it is referencing has changed. For example, if tracking a Git branch: a new commit would constitute a change."
 	ModuleUpdateDto_TriggerOnSourceChangedNotification = "Defaults to 'false'. If 'true', the Module will automatically be applied when the 'api/Hooks/SourceChanged' endpoint is called for this Module. Use this if you want to use external tooling to inform Snap CD that a source has been changed. Consider setting `trigger_on_definition_changed` to 'false' when setting `trigger_on_definition_changed_hook` to 'true'"
 	ModuleUpdateDto_TriggerOnUpstreamOutputChanged     = "Defaults to 'true'. If 'true', the Module will automatically be applied when any Outputs from other Modules that it references as Inputs (Param or Env Var) have changed."
@@ -1054,18 +1101,39 @@ const (
 	NamespaceAdditionalTriggerPathUpdateDto_Path        = "Repo-root-relative directory that joins the trigger watch set of every Module in the Namespace that has path-scoped triggering enabled. Must be a normalized relative path that stays inside the repository (no leading slash, no `..` escaping the root). Must be unique in combination with `namespace_id`."
 
 	// NamespaceCreateDto
-	NamespaceCreateDto_DefaultApplyApprovalThreshold          = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceCreateDto_DefaultApprovalTimeoutMinutes          = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
-	NamespaceCreateDto_DefaultCleanInitEnabled                = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceCreateDto_DefaultDestroyApprovalThreshold        = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceCreateDto_DefaultDriftCheckEnabled               = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceCreateDto_DefaultDriftCheckIntervalMinutes       = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceCreateDto_DefaultEngine                          = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceCreateDto_DefaultStateMigrationApprovalThreshold = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	NamespaceCreateDto_DefaultTriggerPathFilterEnabled        = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceCreateDto_Name                                   = "Name of the Namespace. Must be unique in combination with `stack_id`."
-	NamespaceCreateDto_StackId                                = "ID of the Namespace's parent Stack."
-	NamespaceCreateDto_TriggerBehaviourOnModified             = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Stack to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
+	NamespaceCreateDto_DefaultApplyApprovalThreshold             = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceCreateDto_DefaultApprovalTimeoutMinutes             = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
+	NamespaceCreateDto_DefaultCleanInitEnabled                   = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceCreateDto_DefaultDestroyApprovalThreshold           = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceCreateDto_DefaultDriftCheckEnabled                  = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceCreateDto_DefaultDriftCheckIntervalMinutes          = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceCreateDto_DefaultEngine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceCreateDto_DefaultOutputRestrictionExemption         = "Who the downstream restriction does not apply to. 'OwnNamespace' exempts consumers in this Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Unset takes the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	NamespaceCreateDto_DefaultOutputSetDownstreamRestriction     = "What Modules below this Namespace give to consumers outside it. Must be 'All' or 'SensitiveOnly'. Unset places no restriction. Must be one of 'All', 'SensitiveOnly'."
+	NamespaceCreateDto_DefaultStateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
+	NamespaceCreateDto_DefaultTriggerPathFilterEnabled           = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceCreateDto_IgnoreInheritedExtraFiles                 = "If this is set to true, any Extra Files inherited from the Namespaces above this one will not be used."
+	NamespaceCreateDto_IgnoreInheritedFlags                      = "If this is set to true, any Flags inherited from the Namespaces above this one will not be used."
+	NamespaceCreateDto_IgnoreInheritedHooks                      = "If this is set to true, any Hooks inherited from the Namespaces above this one will not be used."
+	NamespaceCreateDto_IgnoreInheritedIntegrationEvents          = "If this is set to true, any Integration Events inherited from the Namespaces above this one will not fire."
+	NamespaceCreateDto_IgnoreInheritedMissions                   = "If this is set to true, any Missions inherited from the Namespaces above this one will not match."
+	NamespaceCreateDto_IgnoreInheritedPolicies                   = "If this is set to true, any Policies inherited from the Namespaces above this one will not be evaluated."
+	NamespaceCreateDto_IgnoreInheritedTriggerPaths               = "If this is set to true, any Additional Trigger Paths inherited from the Namespaces above this one will not apply."
+	NamespaceCreateDto_Name                                      = "Name of the Namespace. Must be unique among the Namespaces with the same parent."
+	NamespaceCreateDto_OverrideOnApplyApprovalThreshold          = "Whether a Namespace or Module below this one may set its own 'Apply' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnApprovalTimeoutMinutes          = "Whether a Namespace or Module below this one may set its own approval timeout. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceCreateDto_OverrideOnCleanInitEnabled                = "Whether a Namespace or Module below this one may set its own clean-init setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnDestroyApprovalThreshold        = "Whether a Namespace or Module below this one may set its own 'Destroy' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnDriftCheckEnabled               = "Whether a Namespace or Module below this one may set its own drift check setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnDriftCheckIntervalMinutes       = "Whether a Namespace or Module below this one may set its own drift check interval. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceCreateDto_OverrideOnEngine                          = "Whether a Namespace or Module below this one may set its own engine. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceCreateDto_OverrideOnOutputRestrictionExemption      = "Whether a Namespace or Module below this one may set its own output restriction exemption. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that exempts fewer consumers. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnOutputSetDownstreamRestriction  = "Whether a Namespace or Module below this one may set its own downstream output restriction. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that withholds more. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnStateMigrationApprovalThreshold = "Whether a Namespace or Module below this one may set its own state migration approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_OverrideOnTriggerPathFilterEnabled        = "Whether a Namespace or Module below this one may set its own path-scoped triggering setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceCreateDto_ParentNamespaceId                         = "ID of the Namespace this one sits inside. Leave unset for a Namespace at the top level."
+	NamespaceCreateDto_StackId                                   = "Deprecated. Use `parentNamespaceId`, which this is read as when that is unset."
+	NamespaceCreateDto_TriggerBehaviourOnModified                = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Namespace and the Namespaces below it to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
 
 	// NamespaceExtraFileCreateDto
 	NamespaceExtraFileCreateDto_Contents    = "Contents of the Namespace Extra File"
@@ -1116,27 +1184,27 @@ const (
 	NamespaceHookUpdateDto_Task        = "The lifecycle task this hook applies to. Must be one of 'Init', 'Plan', 'PlanDestroy', 'Apply', 'Destroy', 'Output', 'Validate'."
 
 	// NamespaceInputFromDefinitionCreateDto
-	NamespaceInputFromDefinitionCreateDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	NamespaceInputFromDefinitionCreateDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	NamespaceInputFromDefinitionCreateDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	NamespaceInputFromDefinitionCreateDto_Name           = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromDefinitionCreateDto_NamespaceId    = "ID of the Namespace Input's parent Namespace."
-	NamespaceInputFromDefinitionCreateDto_UsageMode      = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromDefinitionCreateDto_UsageMode      = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromDefinitionReadDto
-	NamespaceInputFromDefinitionReadDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	NamespaceInputFromDefinitionReadDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	NamespaceInputFromDefinitionReadDto_Id             = "Unique ID of the Namespace Input (From Definition)."
 	NamespaceInputFromDefinitionReadDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	NamespaceInputFromDefinitionReadDto_Name           = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromDefinitionReadDto_NamespaceId    = "ID of the Namespace Input's parent Namespace."
-	NamespaceInputFromDefinitionReadDto_UsageMode      = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromDefinitionReadDto_UsageMode      = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromDefinitionUpdateDto
-	NamespaceInputFromDefinitionUpdateDto_DefinitionName = "Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
+	NamespaceInputFromDefinitionUpdateDto_DefinitionName = "Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'."
 	NamespaceInputFromDefinitionUpdateDto_Id             = "Unique ID of the Namespace Input (From Definition)."
 	NamespaceInputFromDefinitionUpdateDto_InputKind      = "The kind of input. Must be one of 'Param', 'EnvVar'."
 	NamespaceInputFromDefinitionUpdateDto_Name           = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromDefinitionUpdateDto_NamespaceId    = "ID of the Namespace Input's parent Namespace."
-	NamespaceInputFromDefinitionUpdateDto_UsageMode      = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromDefinitionUpdateDto_UsageMode      = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromLiteralCreateDto
 	NamespaceInputFromLiteralCreateDto_InputKind    = "The kind of input. Must be one of 'Param', 'EnvVar'."
@@ -1144,7 +1212,7 @@ const (
 	NamespaceInputFromLiteralCreateDto_Name         = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromLiteralCreateDto_NamespaceId  = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromLiteralCreateDto_Type         = "Type of literal input. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromLiteralCreateDto_UsageMode    = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromLiteralCreateDto_UsageMode    = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromLiteralReadDto
 	NamespaceInputFromLiteralReadDto_Id           = "Unique ID of the Namespace Input (From Literal)."
@@ -1153,7 +1221,7 @@ const (
 	NamespaceInputFromLiteralReadDto_Name         = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromLiteralReadDto_NamespaceId  = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromLiteralReadDto_Type         = "Type of literal input. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromLiteralReadDto_UsageMode    = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromLiteralReadDto_UsageMode    = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromLiteralUpdateDto
 	NamespaceInputFromLiteralUpdateDto_Id           = "Unique ID of the Namespace Input (From Literal)."
@@ -1162,7 +1230,7 @@ const (
 	NamespaceInputFromLiteralUpdateDto_Name         = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
 	NamespaceInputFromLiteralUpdateDto_NamespaceId  = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromLiteralUpdateDto_Type         = "Type of literal input. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromLiteralUpdateDto_UsageMode    = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromLiteralUpdateDto_UsageMode    = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromSecretCreateDto
 	NamespaceInputFromSecretCreateDto_InputKind   = "The kind of input. Must be one of 'Param', 'EnvVar'."
@@ -1170,7 +1238,7 @@ const (
 	NamespaceInputFromSecretCreateDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromSecretCreateDto_SecretId    = "ID of the Secret to take as input."
 	NamespaceInputFromSecretCreateDto_Type        = "Type of literal input the secret value should be formatted as. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromSecretCreateDto_UsageMode   = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromSecretCreateDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromSecretReadDto
 	NamespaceInputFromSecretReadDto_Id          = "Unique ID of the Namespace Input (From Secret)."
@@ -1179,7 +1247,7 @@ const (
 	NamespaceInputFromSecretReadDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromSecretReadDto_SecretId    = "ID of the Secret to take as input."
 	NamespaceInputFromSecretReadDto_Type        = "Type of literal input the secret value should be formatted as. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromSecretReadDto_UsageMode   = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromSecretReadDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputFromSecretUpdateDto
 	NamespaceInputFromSecretUpdateDto_Id          = "Unique ID of the Namespace Input (From Secret)."
@@ -1188,12 +1256,32 @@ const (
 	NamespaceInputFromSecretUpdateDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
 	NamespaceInputFromSecretUpdateDto_SecretId    = "ID of the Secret to take as input."
 	NamespaceInputFromSecretUpdateDto_Type        = "Type of literal input the secret value should be formatted as. Must be one of 'String' and 'NotString'. Use 'NotString' for values such as numbers, bools, list, maps etc."
-	NamespaceInputFromSecretUpdateDto_UsageMode   = "Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'."
+	NamespaceInputFromSecretUpdateDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceInputMetadataReadDto
 	NamespaceInputMetadataReadDto_Id          = "Unique ID of the Namespace Input."
 	NamespaceInputMetadataReadDto_Name        = "Name of the Namespace Input."
 	NamespaceInputMetadataReadDto_NamespaceId = "ID of the Namespace this Namespace Input belongs to."
+
+	// NamespaceInputUnsetCreateDto
+	NamespaceInputUnsetCreateDto_InputKind   = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	NamespaceInputUnsetCreateDto_Name        = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
+	NamespaceInputUnsetCreateDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
+	NamespaceInputUnsetCreateDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
+
+	// NamespaceInputUnsetReadDto
+	NamespaceInputUnsetReadDto_Id          = "Unique ID of the Namespace Input (From Literal)."
+	NamespaceInputUnsetReadDto_InputKind   = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	NamespaceInputUnsetReadDto_Name        = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
+	NamespaceInputUnsetReadDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
+	NamespaceInputUnsetReadDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
+
+	// NamespaceInputUnsetUpdateDto
+	NamespaceInputUnsetUpdateDto_Id          = "Unique ID of the Namespace Input (From Literal)."
+	NamespaceInputUnsetUpdateDto_InputKind   = "The kind of input. Must be one of 'Param', 'EnvVar'."
+	NamespaceInputUnsetUpdateDto_Name        = "Name of the Namespace Input. Must be unique in combination with `namespaceId`."
+	NamespaceInputUnsetUpdateDto_NamespaceId = "ID of the Namespace Input's parent Namespace."
+	NamespaceInputUnsetUpdateDto_UsageMode   = "Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'."
 
 	// NamespaceIntegrationEventCreateDto
 	NamespaceIntegrationEventCreateDto_Filter        = "Optional filter expression."
@@ -1229,7 +1317,7 @@ const (
 	// NamespaceMetadataReadDto
 	NamespaceMetadataReadDto_Id      = "Unique ID of the Namespace."
 	NamespaceMetadataReadDto_Name    = "Name of the Namespace."
-	NamespaceMetadataReadDto_StackId = "ID of the Stack this Namespace belongs to."
+	NamespaceMetadataReadDto_StackId = "Deprecated. ID of the top-level Namespace above this one."
 
 	// NamespaceMissionCreateDto
 	NamespaceMissionCreateDto_AgentId     = "ID of the Agent that runs this Mission."
@@ -1401,33 +1489,55 @@ const (
 	NamespacePulumiRemotePolicyUpdateDto_Revision    = "Git revision (tag, branch or commit SHA) to evaluate. The revision is resolved at job dispatch, pinning the evaluated policy pack."
 
 	// NamespaceReadDto
-	NamespaceReadDto_DefaultApplyApprovalThreshold          = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceReadDto_DefaultApprovalTimeoutMinutes          = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
-	NamespaceReadDto_DefaultCleanInitEnabled                = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceReadDto_DefaultDestroyApprovalThreshold        = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceReadDto_DefaultDriftCheckEnabled               = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceReadDto_DefaultDriftCheckIntervalMinutes       = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceReadDto_DefaultEngine                          = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceReadDto_DefaultStateMigrationApprovalThreshold = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	NamespaceReadDto_DefaultTriggerPathFilterEnabled        = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceReadDto_Id                                     = "Unique ID of the Namespace"
-	NamespaceReadDto_Name                                   = "Name of the Namespace. Must be unique in combination with `stack_id`."
-	NamespaceReadDto_StackId                                = "ID of the Namespace's parent Stack."
-	NamespaceReadDto_TriggerBehaviourOnModified             = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Stack to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
+	NamespaceReadDto_DefaultApplyApprovalThreshold             = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceReadDto_DefaultApprovalTimeoutMinutes             = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
+	NamespaceReadDto_DefaultCleanInitEnabled                   = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceReadDto_DefaultDestroyApprovalThreshold           = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceReadDto_DefaultDriftCheckEnabled                  = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceReadDto_DefaultDriftCheckIntervalMinutes          = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceReadDto_DefaultEngine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceReadDto_DefaultOutputRestrictionExemption         = "Who the downstream restriction does not apply to. 'OwnNamespace' exempts consumers in this Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Unset takes the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	NamespaceReadDto_DefaultOutputSetDownstreamRestriction     = "What Modules below this Namespace give to consumers outside it. Must be 'All' or 'SensitiveOnly'. Unset places no restriction. Must be one of 'All', 'SensitiveOnly'."
+	NamespaceReadDto_DefaultStateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
+	NamespaceReadDto_DefaultTriggerPathFilterEnabled           = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceReadDto_Id                                        = "Unique ID of the Namespace"
+	NamespaceReadDto_IgnoreInheritedExtraFiles                 = "If this is set to true, any Extra Files inherited from the Namespaces above this one will not be used."
+	NamespaceReadDto_IgnoreInheritedFlags                      = "If this is set to true, any Flags inherited from the Namespaces above this one will not be used."
+	NamespaceReadDto_IgnoreInheritedHooks                      = "If this is set to true, any Hooks inherited from the Namespaces above this one will not be used."
+	NamespaceReadDto_IgnoreInheritedIntegrationEvents          = "If this is set to true, any Integration Events inherited from the Namespaces above this one will not fire."
+	NamespaceReadDto_IgnoreInheritedMissions                   = "If this is set to true, any Missions inherited from the Namespaces above this one will not match."
+	NamespaceReadDto_IgnoreInheritedPolicies                   = "If this is set to true, any Policies inherited from the Namespaces above this one will not be evaluated."
+	NamespaceReadDto_IgnoreInheritedTriggerPaths               = "If this is set to true, any Additional Trigger Paths inherited from the Namespaces above this one will not apply."
+	NamespaceReadDto_Name                                      = "Name of the Namespace. Must be unique among the Namespaces with the same parent."
+	NamespaceReadDto_Number                                    = "A short number for the Namespace, assigned when it is created and never changed."
+	NamespaceReadDto_OverrideOnApplyApprovalThreshold          = "Whether a Namespace or Module below this one may set its own 'Apply' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnApprovalTimeoutMinutes          = "Whether a Namespace or Module below this one may set its own approval timeout. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceReadDto_OverrideOnCleanInitEnabled                = "Whether a Namespace or Module below this one may set its own clean-init setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnDestroyApprovalThreshold        = "Whether a Namespace or Module below this one may set its own 'Destroy' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnDriftCheckEnabled               = "Whether a Namespace or Module below this one may set its own drift check setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnDriftCheckIntervalMinutes       = "Whether a Namespace or Module below this one may set its own drift check interval. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceReadDto_OverrideOnEngine                          = "Whether a Namespace or Module below this one may set its own engine. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceReadDto_OverrideOnOutputRestrictionExemption      = "Whether a Namespace or Module below this one may set its own output restriction exemption. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that exempts fewer consumers. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnOutputSetDownstreamRestriction  = "Whether a Namespace or Module below this one may set its own downstream output restriction. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that withholds more. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnStateMigrationApprovalThreshold = "Whether a Namespace or Module below this one may set its own state migration approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_OverrideOnTriggerPathFilterEnabled        = "Whether a Namespace or Module below this one may set its own path-scoped triggering setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceReadDto_ParentNamespaceId                         = "ID of the Namespace this one sits inside. Leave unset for a Namespace at the top level."
+	NamespaceReadDto_StackId                                   = "Deprecated. Use `parentNamespaceId`, which this is read as when that is unset."
+	NamespaceReadDto_TriggerBehaviourOnModified                = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Namespace and the Namespaces below it to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
 
 	// NamespaceRoleAssignmentReadDto
 	NamespaceRoleAssignmentReadDto_Id                     = "Unique ID of the Namespace Role Assignment."
 	NamespaceRoleAssignmentReadDto_NamespaceId            = "ID of the Namespace on which the role applies."
 	NamespaceRoleAssignmentReadDto_PrincipalDiscriminator = "Type of Principal that the `principal_id` identifies. Must be one of 'User', 'ServicePrincipal' and 'Group'"
 	NamespaceRoleAssignmentReadDto_PrincipalId            = "ID of the Principal to which the role is assigned."
-	NamespaceRoleAssignmentReadDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'MetadataReader', 'ModuleCreator', 'IdentityAccessManager', 'JobManager'."
+	NamespaceRoleAssignmentReadDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'MetadataReader', 'ModuleCreator', 'IdentityAccessManager', 'JobManager', 'NestedNamespaceCreator'."
 
 	// NamespaceRoleAssignmentUpdateDto
 	NamespaceRoleAssignmentUpdateDto_Id                     = "Unique ID of the Namespace Role Assignment."
 	NamespaceRoleAssignmentUpdateDto_NamespaceId            = "ID of the Namespace on which the role applies."
 	NamespaceRoleAssignmentUpdateDto_PrincipalDiscriminator = "Type of Principal that the `principal_id` identifies. Must be one of 'User', 'ServicePrincipal' and 'Group'"
 	NamespaceRoleAssignmentUpdateDto_PrincipalId            = "ID of the Principal to which the role is assigned."
-	NamespaceRoleAssignmentUpdateDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'MetadataReader', 'ModuleCreator', 'IdentityAccessManager', 'JobManager'."
+	NamespaceRoleAssignmentUpdateDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'MetadataReader', 'ModuleCreator', 'IdentityAccessManager', 'JobManager', 'NestedNamespaceCreator'."
 
 	// NamespaceSecretDto
 	NamespaceSecretDto_Id          = "Unique ID of the Secret."
@@ -1575,19 +1685,40 @@ const (
 	NamespaceTerraformRemotePolicyUpdateDto_Revision    = "Git revision (tag, branch or commit SHA) to evaluate. The revision is resolved at job dispatch, pinning the evaluated policy set."
 
 	// NamespaceUpdateDto
-	NamespaceUpdateDto_DefaultApplyApprovalThreshold          = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceUpdateDto_DefaultApprovalTimeoutMinutes          = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
-	NamespaceUpdateDto_DefaultCleanInitEnabled                = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceUpdateDto_DefaultDestroyApprovalThreshold        = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
-	NamespaceUpdateDto_DefaultDriftCheckEnabled               = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceUpdateDto_DefaultDriftCheckIntervalMinutes       = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceUpdateDto_DefaultEngine                          = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceUpdateDto_DefaultStateMigrationApprovalThreshold = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
-	NamespaceUpdateDto_DefaultTriggerPathFilterEnabled        = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
-	NamespaceUpdateDto_Id                                     = "Unique ID of the Namespace"
-	NamespaceUpdateDto_Name                                   = "Name of the Namespace. Must be unique in combination with `stack_id`."
-	NamespaceUpdateDto_StackId                                = "ID of the Namespace's parent Stack."
-	NamespaceUpdateDto_TriggerBehaviourOnModified             = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Stack to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
+	NamespaceUpdateDto_DefaultApplyApprovalThreshold             = "The number of Users (or Service Principals) that need to approve before an 'Apply' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceUpdateDto_DefaultApprovalTimeoutMinutes             = "The number of minutes a Job should remain in the 'WaitingForApproval' in the case of an 'Apply' or 'Destroy' plan that requires approval. After this time elapses the Job will be stopped and any queued Jobs will start. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace the Jobs will wait for an approval decision indefinitely."
+	NamespaceUpdateDto_DefaultCleanInitEnabled                   = "Setting will remove all .terraform* files and folders (state files, locks, downloaded providers, downloaded modules etc.) and perform a clean init every time the Module is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceUpdateDto_DefaultDestroyApprovalThreshold           = "The number of Users (or Service Principals) that need to approve before an 'Destroy' plan is executed. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 0 is used."
+	NamespaceUpdateDto_DefaultDriftCheckEnabled                  = "Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceUpdateDto_DefaultDriftCheckIntervalMinutes          = "The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceUpdateDto_DefaultEngine                             = "Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceUpdateDto_DefaultOutputRestrictionExemption         = "Who the downstream restriction does not apply to. 'OwnNamespace' exempts consumers in this Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Unset takes the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'."
+	NamespaceUpdateDto_DefaultOutputSetDownstreamRestriction     = "What Modules below this Namespace give to consumers outside it. Must be 'All' or 'SensitiveOnly'. Unset places no restriction. Must be one of 'All', 'SensitiveOnly'."
+	NamespaceUpdateDto_DefaultStateMigrationApprovalThreshold    = "The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible."
+	NamespaceUpdateDto_DefaultTriggerPathFilterEnabled           = "Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself."
+	NamespaceUpdateDto_Id                                        = "Unique ID of the Namespace"
+	NamespaceUpdateDto_IgnoreInheritedExtraFiles                 = "If this is set to true, any Extra Files inherited from the Namespaces above this one will not be used."
+	NamespaceUpdateDto_IgnoreInheritedFlags                      = "If this is set to true, any Flags inherited from the Namespaces above this one will not be used."
+	NamespaceUpdateDto_IgnoreInheritedHooks                      = "If this is set to true, any Hooks inherited from the Namespaces above this one will not be used."
+	NamespaceUpdateDto_IgnoreInheritedIntegrationEvents          = "If this is set to true, any Integration Events inherited from the Namespaces above this one will not fire."
+	NamespaceUpdateDto_IgnoreInheritedMissions                   = "If this is set to true, any Missions inherited from the Namespaces above this one will not match."
+	NamespaceUpdateDto_IgnoreInheritedPolicies                   = "If this is set to true, any Policies inherited from the Namespaces above this one will not be evaluated."
+	NamespaceUpdateDto_IgnoreInheritedTriggerPaths               = "If this is set to true, any Additional Trigger Paths inherited from the Namespaces above this one will not apply."
+	NamespaceUpdateDto_Name                                      = "Name of the Namespace. Must be unique among the Namespaces with the same parent."
+	NamespaceUpdateDto_OverrideOnApplyApprovalThreshold          = "Whether a Namespace or Module below this one may set its own 'Apply' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnApprovalTimeoutMinutes          = "Whether a Namespace or Module below this one may set its own approval timeout. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceUpdateDto_OverrideOnCleanInitEnabled                = "Whether a Namespace or Module below this one may set its own clean-init setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnDestroyApprovalThreshold        = "Whether a Namespace or Module below this one may set its own 'Destroy' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnDriftCheckEnabled               = "Whether a Namespace or Module below this one may set its own drift check setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnDriftCheckIntervalMinutes       = "Whether a Namespace or Module below this one may set its own drift check interval. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceUpdateDto_OverrideOnEngine                          = "Whether a Namespace or Module below this one may set its own engine. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'."
+	NamespaceUpdateDto_OverrideOnOutputRestrictionExemption      = "Whether a Namespace or Module below this one may set its own output restriction exemption. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that exempts fewer consumers. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnOutputSetDownstreamRestriction  = "Whether a Namespace or Module below this one may set its own downstream output restriction. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that withholds more. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnStateMigrationApprovalThreshold = "Whether a Namespace or Module below this one may set its own state migration approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_OverrideOnTriggerPathFilterEnabled        = "Whether a Namespace or Module below this one may set its own path-scoped triggering setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'."
+	NamespaceUpdateDto_ParentNamespaceId                         = "ID of the Namespace this one sits inside. Leave unset for a Namespace at the top level."
+	NamespaceUpdateDto_StackId                                   = "Deprecated. Use `parentNamespaceId`, which this is read as when that is unset."
+	NamespaceUpdateDto_TriggerBehaviourOnModified                = "Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Namespace and the Namespaces below it to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'."
 
 	// OrganizationIntegrationEventCreateDto
 	OrganizationIntegrationEventCreateDto_Filter        = "Optional filter expression."
@@ -1644,13 +1775,13 @@ const (
 	OrganizationRoleAssignmentReadDto_Id                     = "Unique ID of the Organization Role Assignment."
 	OrganizationRoleAssignmentReadDto_PrincipalDiscriminator = "Type of Principal that the `principal_id` identifies. Must be one of 'User', 'ServicePrincipal' and 'Group'"
 	OrganizationRoleAssignmentReadDto_PrincipalId            = "ID of the Principal to which the role is assigned."
-	OrganizationRoleAssignmentReadDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'StackCreator', 'IdentityAccessManager', 'IdentityAccessMetadataReader', 'JobManager', 'SourceChangeNotifier', 'SubscriptionManager', 'StackContributor', 'StackReader', 'StackMetadataReader', 'RunnerCreator', 'RunnerContributor', 'RunnerReader', 'AgentCreator', 'AgentContributor', 'AgentReader', 'SourceRefresherPreselectionCreator', 'SourceRefresherPreselectionContributor', 'SourceRefresherPreselectionReader', 'IntegrationCreator', 'IntegrationContributor', 'IntegrationReader', 'StateStoreCreator', 'StateStoreContributor', 'StateStoreReader'."
+	OrganizationRoleAssignmentReadDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'StackCreator', 'IdentityAccessManager', 'IdentityAccessMetadataReader', 'JobManager', 'SourceChangeNotifier', 'SubscriptionManager', 'StackContributor', 'StackReader', 'StackMetadataReader', 'RunnerCreator', 'RunnerContributor', 'RunnerReader', 'AgentCreator', 'AgentContributor', 'AgentReader', 'SourceRefresherPreselectionCreator', 'SourceRefresherPreselectionContributor', 'SourceRefresherPreselectionReader', 'IntegrationCreator', 'IntegrationContributor', 'IntegrationReader', 'StateStoreCreator', 'StateStoreContributor', 'StateStoreReader', 'NamespaceCreator', 'NamespaceContributor', 'NamespaceReader', 'NamespaceMetadataReader'."
 
 	// OrganizationRoleAssignmentUpdateDto
 	OrganizationRoleAssignmentUpdateDto_Id                     = "Unique ID of the Organization Role Assignment."
 	OrganizationRoleAssignmentUpdateDto_PrincipalDiscriminator = "Type of Principal that the `principal_id` identifies. Must be one of 'User', 'ServicePrincipal' and 'Group'"
 	OrganizationRoleAssignmentUpdateDto_PrincipalId            = "ID of the Principal to which the role is assigned."
-	OrganizationRoleAssignmentUpdateDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'StackCreator', 'IdentityAccessManager', 'IdentityAccessMetadataReader', 'JobManager', 'SourceChangeNotifier', 'SubscriptionManager', 'StackContributor', 'StackReader', 'StackMetadataReader', 'RunnerCreator', 'RunnerContributor', 'RunnerReader', 'AgentCreator', 'AgentContributor', 'AgentReader', 'SourceRefresherPreselectionCreator', 'SourceRefresherPreselectionContributor', 'SourceRefresherPreselectionReader', 'IntegrationCreator', 'IntegrationContributor', 'IntegrationReader', 'StateStoreCreator', 'StateStoreContributor', 'StateStoreReader'."
+	OrganizationRoleAssignmentUpdateDto_RoleName               = "Name of the Role that is assigned. Must be one of 'Owner', 'Contributor', 'Reader', 'StackCreator', 'IdentityAccessManager', 'IdentityAccessMetadataReader', 'JobManager', 'SourceChangeNotifier', 'SubscriptionManager', 'StackContributor', 'StackReader', 'StackMetadataReader', 'RunnerCreator', 'RunnerContributor', 'RunnerReader', 'AgentCreator', 'AgentContributor', 'AgentReader', 'SourceRefresherPreselectionCreator', 'SourceRefresherPreselectionContributor', 'SourceRefresherPreselectionReader', 'IntegrationCreator', 'IntegrationContributor', 'IntegrationReader', 'StateStoreCreator', 'StateStoreContributor', 'StateStoreReader', 'NamespaceCreator', 'NamespaceContributor', 'NamespaceReader', 'NamespaceMetadataReader'."
 
 	// OutputModuleSupplyCreateDto
 	OutputModuleSupplyCreateDto_ConsumingModuleId = "ID of the Module the Output is supplied to. Must be unique in combination with `module_id` and `output_name`."
@@ -1674,25 +1805,28 @@ const (
 	OutputModuleSupplyUpdateDto_OutputName        = "Name of the Output being supplied."
 
 	// OutputNamespaceSupplyCreateDto
-	OutputNamespaceSupplyCreateDto_ConsumingNamespaceId = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
-	OutputNamespaceSupplyCreateDto_ModuleId             = "ID of the Module that produces the Output."
-	OutputNamespaceSupplyCreateDto_OutputName           = "Name of the Output being supplied."
+	OutputNamespaceSupplyCreateDto_ConsumingNamespaceId   = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
+	OutputNamespaceSupplyCreateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputNamespaceSupplyCreateDto_ModuleId               = "ID of the Module that produces the Output."
+	OutputNamespaceSupplyCreateDto_OutputName             = "Name of the Output being supplied."
 
 	// OutputNamespaceSupplyMetadataReadDto
 	OutputNamespaceSupplyMetadataReadDto_Id       = "Unique ID of the OutputNamespaceSupply."
 	OutputNamespaceSupplyMetadataReadDto_ModuleId = "Module Id of the OutputNamespaceSupply."
 
 	// OutputNamespaceSupplyReadDto
-	OutputNamespaceSupplyReadDto_ConsumingNamespaceId = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
-	OutputNamespaceSupplyReadDto_Id                   = "Unique ID of the OutputNamespaceSupply."
-	OutputNamespaceSupplyReadDto_ModuleId             = "ID of the Module that produces the Output."
-	OutputNamespaceSupplyReadDto_OutputName           = "Name of the Output being supplied."
+	OutputNamespaceSupplyReadDto_ConsumingNamespaceId   = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
+	OutputNamespaceSupplyReadDto_Id                     = "Unique ID of the OutputNamespaceSupply."
+	OutputNamespaceSupplyReadDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputNamespaceSupplyReadDto_ModuleId               = "ID of the Module that produces the Output."
+	OutputNamespaceSupplyReadDto_OutputName             = "Name of the Output being supplied."
 
 	// OutputNamespaceSupplyUpdateDto
-	OutputNamespaceSupplyUpdateDto_ConsumingNamespaceId = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
-	OutputNamespaceSupplyUpdateDto_Id                   = "Unique ID of the OutputNamespaceSupply."
-	OutputNamespaceSupplyUpdateDto_ModuleId             = "ID of the Module that produces the Output."
-	OutputNamespaceSupplyUpdateDto_OutputName           = "Name of the Output being supplied."
+	OutputNamespaceSupplyUpdateDto_ConsumingNamespaceId   = "ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`."
+	OutputNamespaceSupplyUpdateDto_Id                     = "Unique ID of the OutputNamespaceSupply."
+	OutputNamespaceSupplyUpdateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputNamespaceSupplyUpdateDto_ModuleId               = "ID of the Module that produces the Output."
+	OutputNamespaceSupplyUpdateDto_OutputName             = "Name of the Output being supplied."
 
 	// OutputSetModuleSupplyCreateDto
 	OutputSetModuleSupplyCreateDto_ConsumingModuleId = "ID of the Module the Output Set is supplied to. Must be unique in combination with `module_id`."
@@ -1713,22 +1847,25 @@ const (
 	OutputSetModuleSupplyUpdateDto_ModuleId          = "ID of the Module whose Output Set is supplied."
 
 	// OutputSetNamespaceSupplyCreateDto
-	OutputSetNamespaceSupplyCreateDto_ConsumingNamespaceId = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
-	OutputSetNamespaceSupplyCreateDto_ModuleId             = "ID of the Module whose Output Set is supplied."
+	OutputSetNamespaceSupplyCreateDto_ConsumingNamespaceId   = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
+	OutputSetNamespaceSupplyCreateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputSetNamespaceSupplyCreateDto_ModuleId               = "ID of the Module whose Output Set is supplied."
 
 	// OutputSetNamespaceSupplyMetadataReadDto
 	OutputSetNamespaceSupplyMetadataReadDto_Id       = "Unique ID of the OutputSetNamespaceSupply."
 	OutputSetNamespaceSupplyMetadataReadDto_ModuleId = "Module Id of the OutputSetNamespaceSupply."
 
 	// OutputSetNamespaceSupplyReadDto
-	OutputSetNamespaceSupplyReadDto_ConsumingNamespaceId = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
-	OutputSetNamespaceSupplyReadDto_Id                   = "Unique ID of the OutputSetNamespaceSupply."
-	OutputSetNamespaceSupplyReadDto_ModuleId             = "ID of the Module whose Output Set is supplied."
+	OutputSetNamespaceSupplyReadDto_ConsumingNamespaceId   = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
+	OutputSetNamespaceSupplyReadDto_Id                     = "Unique ID of the OutputSetNamespaceSupply."
+	OutputSetNamespaceSupplyReadDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputSetNamespaceSupplyReadDto_ModuleId               = "ID of the Module whose Output Set is supplied."
 
 	// OutputSetNamespaceSupplyUpdateDto
-	OutputSetNamespaceSupplyUpdateDto_ConsumingNamespaceId = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
-	OutputSetNamespaceSupplyUpdateDto_Id                   = "Unique ID of the OutputSetNamespaceSupply."
-	OutputSetNamespaceSupplyUpdateDto_ModuleId             = "ID of the Module whose Output Set is supplied."
+	OutputSetNamespaceSupplyUpdateDto_ConsumingNamespaceId   = "ID of the Namespace the Output Set is supplied to, reaching every Module in it. Must be unique in combination with `module_id`."
+	OutputSetNamespaceSupplyUpdateDto_Id                     = "Unique ID of the OutputSetNamespaceSupply."
+	OutputSetNamespaceSupplyUpdateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	OutputSetNamespaceSupplyUpdateDto_ModuleId               = "ID of the Module whose Output Set is supplied."
 
 	// RunnerCreateDto
 	RunnerCreateDto_AllowMultipleInstances = "Indicates whether or not the Runner is disabled"
@@ -1763,8 +1900,9 @@ const (
 	RunnerModuleSupplyUpdateDto_RunnerId = "ID of the Runner that is assigned to the Module."
 
 	// RunnerNamespaceSupplyCreateDto
-	RunnerNamespaceSupplyCreateDto_NamespaceId = "ID of the Namespace to which the Runner is assigned."
-	RunnerNamespaceSupplyCreateDto_RunnerId    = "ID of the Runner that is assigned to the Namespace."
+	RunnerNamespaceSupplyCreateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	RunnerNamespaceSupplyCreateDto_NamespaceId            = "ID of the Namespace to which the Runner is assigned."
+	RunnerNamespaceSupplyCreateDto_RunnerId               = "ID of the Runner that is assigned to the Namespace."
 
 	// RunnerNamespaceSupplyMetadataReadDto
 	RunnerNamespaceSupplyMetadataReadDto_Id          = "Unique ID of the Runner Namespace Supply."
@@ -1772,14 +1910,16 @@ const (
 	RunnerNamespaceSupplyMetadataReadDto_RunnerId    = "Runner Id of the Runner Namespace Supply."
 
 	// RunnerNamespaceSupplyReadDto
-	RunnerNamespaceSupplyReadDto_Id          = "Unique ID of the Runner Namespace Supply."
-	RunnerNamespaceSupplyReadDto_NamespaceId = "ID of the Namespace to which the Runner is assigned."
-	RunnerNamespaceSupplyReadDto_RunnerId    = "ID of the Runner that is assigned to the Namespace."
+	RunnerNamespaceSupplyReadDto_Id                     = "Unique ID of the Runner Namespace Supply."
+	RunnerNamespaceSupplyReadDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	RunnerNamespaceSupplyReadDto_NamespaceId            = "ID of the Namespace to which the Runner is assigned."
+	RunnerNamespaceSupplyReadDto_RunnerId               = "ID of the Runner that is assigned to the Namespace."
 
 	// RunnerNamespaceSupplyUpdateDto
-	RunnerNamespaceSupplyUpdateDto_Id          = "Unique ID of the Runner Namespace Supply."
-	RunnerNamespaceSupplyUpdateDto_NamespaceId = "ID of the Namespace to which the Runner is assigned."
-	RunnerNamespaceSupplyUpdateDto_RunnerId    = "ID of the Runner that is assigned to the Namespace."
+	RunnerNamespaceSupplyUpdateDto_Id                     = "Unique ID of the Runner Namespace Supply."
+	RunnerNamespaceSupplyUpdateDto_InheritedByDescendants = "Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace."
+	RunnerNamespaceSupplyUpdateDto_NamespaceId            = "ID of the Namespace to which the Runner is assigned."
+	RunnerNamespaceSupplyUpdateDto_RunnerId               = "ID of the Runner that is assigned to the Namespace."
 
 	// RunnerReadDto
 	RunnerReadDto_AllowMultipleInstances = "Indicates whether or not the Runner is disabled"
@@ -2071,19 +2211,19 @@ const (
 
 	// UserColorCreateDto
 	UserColorCreateDto_Color    = "Hex colour, e.g. \"#E85D1A\". Null or empty clears the colour."
-	UserColorCreateDto_TargetId = "ID of the Stack, Namespace or Module the colour applies to."
+	UserColorCreateDto_TargetId = "ID of the Namespace or Module the colour applies to."
 
 	// UserColorReadDto
 	UserColorReadDto_Color    = "Hex colour, e.g. \"#E85D1A\". Null or empty clears the colour."
 	UserColorReadDto_Id       = "Unique ID of the UserColor row."
-	UserColorReadDto_TargetId = "ID of the Stack, Namespace or Module the colour applies to."
+	UserColorReadDto_TargetId = "ID of the Namespace or Module the colour applies to."
 
 	// UserFavoriteCreateDto
-	UserFavoriteCreateDto_TargetId = "ID of the Stack, Namespace or Module being favourited."
+	UserFavoriteCreateDto_TargetId = "ID of the Namespace or Module being favourited."
 
 	// UserFavoriteReadDto
 	UserFavoriteReadDto_Id       = "Unique ID of the UserFavorite row."
-	UserFavoriteReadDto_TargetId = "ID of the Stack, Namespace or Module being favourited."
+	UserFavoriteReadDto_TargetId = "ID of the Namespace or Module being favourited."
 
 	// UserMetadataReadDto
 	UserMetadataReadDto_Id       = "Unique ID of the User."

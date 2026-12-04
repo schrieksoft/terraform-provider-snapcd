@@ -11,7 +11,7 @@ Manages a Namespace Input (From Definition) in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
@@ -42,14 +42,14 @@ resource "snapcd_namespace_input_from_definition" "myparam" {
 
 ### Required
 
-- `definition_name` (String) Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'.
+- `definition_name` (String) Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'.
 - `input_kind` (String) The kind of input. Must be one of 'Param', 'EnvVar'.
 - `name` (String) Name of the Namespace Input. Must be unique in combination with `namespaceId`.
 - `namespace_id` (String) ID of the Namespace Input's parent Namespace.
 
 ### Optional
 
-- `usage_mode` (String) Whether the input should be used by default on all Modules, or only when explicitly selected on the Module itself. Must be one of 'UseIfSelected', 'UseByDefault'.
+- `usage_mode` (String) Deprecated. No longer has any effect: every Namespace Input reaches every Module in the Namespace and below it, whatever this is set to. Accepted and stored so that existing clients keep working. To keep an input from a Module or a Namespace, declare an Unset input of the same name there. Must be one of 'UseIfSelected', 'UseByDefault'.
 
 ### Read-Only
 

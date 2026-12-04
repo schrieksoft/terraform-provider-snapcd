@@ -180,19 +180,19 @@ func (r *moduleResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"ignore_namespace_extra_files": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceExtraFiles,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedExtraFiles,
 				Default:     booldefault.StaticBool(false),
 			},
 			"ignore_namespace_flags": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceFlags,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedFlags,
 				Default:     booldefault.StaticBool(false),
 			},
 			"ignore_namespace_hooks": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceHooks,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedHooks,
 				Default:     booldefault.StaticBool(false),
 			},
 			"engine": schema.StringAttribute{

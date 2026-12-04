@@ -11,7 +11,7 @@ Manages a Stack in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

@@ -11,7 +11,7 @@ Manages a namespace-scoped Mission in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`
+Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

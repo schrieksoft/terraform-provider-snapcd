@@ -3,6 +3,7 @@
 package namespace
 
 import (
+	"fmt"
 	providerconfig "terraform-provider-snapcd/internal/tests/providerconfig"
 	"testing"
 
@@ -60,6 +61,64 @@ func TestAccResourceNamespace_Import(t *testing.T) {
 				ResourceName:      "snapcd_namespace.this",
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func TestAccResourceNamespace_Nested(t *testing.T) {
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: providerconfig.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providerconfig.ProviderConfig() + NamespaceNestedConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckNoResourceAttr("snapcd_namespace.top", "parent_namespace_id"),
+					resource.TestCheckNoResourceAttr("snapcd_namespace.top", "stack_id"),
+					resource.TestCheckResourceAttrSet("snapcd_namespace.top", "number"),
+					resource.TestCheckResourceAttrPair("snapcd_namespace.inner", "parent_namespace_id", "snapcd_namespace.top", "id"),
+					resource.TestCheckNoResourceAttr("snapcd_namespace.inner", "stack_id"),
+				),
+			},
+			{
+				ResourceName:      "snapcd_namespace.inner",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+// A configuration moves from stack_id to parent_namespace_id in place, keeping the Namespace.
+func TestAccResourceNamespace_StackIdToParentNamespaceId(t *testing.T) {
+	var id string
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: providerconfig.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providerconfig.ProviderConfig() + NamespaceCreateConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrPair("snapcd_namespace.this", "stack_id", "snapcd_stack.this", "id"),
+					resource.TestCheckNoResourceAttr("snapcd_namespace.this", "parent_namespace_id"),
+					resource.TestCheckResourceAttrWith("snapcd_namespace.this", "id", func(value string) error {
+						id = value
+						return nil
+					}),
+				),
+			},
+			{
+				Config: providerconfig.ProviderConfig() + NamespaceByParentConfig,
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttrPair("snapcd_namespace.this", "parent_namespace_id", "snapcd_stack.this", "id"),
+					resource.TestCheckNoResourceAttr("snapcd_namespace.this", "stack_id"),
+					resource.TestCheckResourceAttrWith("snapcd_namespace.this", "id", func(value string) error {
+						if value != id {
+							return fmt.Errorf("the Namespace was replaced: id %s became %s", id, value)
+						}
+						return nil
+					}),
+				),
 			},
 		},
 	})

@@ -4,12 +4,15 @@ import (
 	"terraform-provider-snapcd/internal/provider/openapidocs"
 
 	"fmt"
+	"strings"
 
 	"context"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -61,6 +64,8 @@ type namespaceModel struct {
 	Name                                   types.String `tfsdk:"name"`
 	Id                                     types.String `tfsdk:"id"`
 	StackId                                types.String `tfsdk:"stack_id"`
+	ParentNamespaceId                      types.String `tfsdk:"parent_namespace_id"`
+	Number                                 types.Int64  `tfsdk:"number"`
 	DefaultEngine                          types.String `tfsdk:"default_engine"`
 	DefaultApplyApprovalThreshold          types.Int64  `tfsdk:"default_apply_approval_threshold"`
 	DefaultDestroyApprovalThreshold        types.Int64  `tfsdk:"default_destroy_approval_threshold"`
@@ -97,8 +102,23 @@ func (r *namespaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				Description: openapidocs.NamespaceCreateDto_Name,
 			},
 			"stack_id": schema.StringAttribute{
-				Required:    true,
-				Description: openapidocs.NamespaceCreateDto_StackId,
+				Optional:           true,
+				Description:        "Deprecated. Use `parent_namespace_id` with the same value.",
+				DeprecationMessage: "Use parent_namespace_id with the same value. A Stack is now a Namespace with no parent.",
+				Validators: []validator.String{
+					stringvalidator.ConflictsWith(path.MatchRoot("parent_namespace_id")),
+				},
+			},
+			"parent_namespace_id": schema.StringAttribute{
+				Optional:    true,
+				Description: openapidocs.NamespaceCreateDto_ParentNamespaceId,
+			},
+			"number": schema.Int64Attribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.UseStateForUnknown(),
+				},
+				Description: openapidocs.NamespaceReadDto_Number,
 			},
 			"default_clean_init_enabled": schema.BoolAttribute{
 				Optional:    true,
@@ -169,7 +189,9 @@ func (r *namespaceResource) Create(ctx context.Context, req resource.CreateReque
 		return
 	}
 
-	jsonMap, err := utils.PlanToJson(data, []string{"id"})
+	namedByStack := !data.StackId.IsNull()
+
+	jsonMap, err := utils.PlanToJson(data, []string{"id", "number"})
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -195,6 +217,7 @@ func (r *namespaceResource) Create(ctx context.Context, req resource.CreateReque
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -215,6 +238,8 @@ func (r *namespaceResource) Read(ctx context.Context, req resource.ReadRequest, 
 		return
 	}
 
+	namedByStack := !data.StackId.IsNull()
+
 	// Read API call logic
 	result, httpError := r.client.Get(fmt.Sprintf("%s/%s", namespaceEndpoint, data.Id.ValueString()))
 	if httpError != nil && httpError.StatusCode == snapcd.Status441EntityNotFound {
@@ -234,6 +259,7 @@ func (r *namespaceResource) Read(ctx context.Context, req resource.ReadRequest, 
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -259,8 +285,9 @@ func (r *namespaceResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	// Update API call logic
+	namedByStack := !data.StackId.IsNull()
 
-	jsonMap, err := utils.PlanToJson(data)
+	jsonMap, err := utils.PlanToJson(data, []string{"number"})
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -280,6 +307,7 @@ func (r *namespaceResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -334,6 +362,7 @@ func (r *namespaceResource) ImportState(ctx context.Context, req resource.Import
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, false)
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -341,4 +370,24 @@ func (r *namespaceResource) ImportState(ctx context.Context, req resource.Import
 
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+// The server answers with the parent under one name. It is kept in whichever attribute the
+// configuration used, so a configuration that still says stack_id shows no difference.
+func settleParent(data *namespaceModel, result map[string]interface{}, namedByStack bool) {
+	parent := types.StringNull()
+	for key, value := range result {
+		if text, ok := value.(string); ok && strings.EqualFold(key, "parentNamespaceId") {
+			parent = types.StringValue(text)
+		}
+	}
+
+	if namedByStack {
+		data.StackId = parent
+		data.ParentNamespaceId = types.StringNull()
+		return
+	}
+
+	data.StackId = types.StringNull()
+	data.ParentNamespaceId = parent
 }

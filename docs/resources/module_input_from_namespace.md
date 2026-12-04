@@ -11,7 +11,7 @@ Manages a Module Input (From Namespace) in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage
@@ -67,7 +67,7 @@ resource "snapcd_module_input_from_namespace" "myparam" {
 - `input_kind` (String) The kind of input. Must be one of 'Param', 'EnvVar'.
 - `module_id` (String) ID of the Module Input's parent Module.
 - `name` (String) Name of the Module Input. Must be unique in combination with `moduleId`.
-- `namespace_input_id` (String) Id of the Namespace Input to pull take as input.
+- `namespace_input_id` (String) Id of a Namespace Input. No longer has any effect: a Module receives every input declared on its Namespace and on the Namespaces above it, under the input's own name, without selecting it. Accepted and stored so that existing clients keep working.
 
 ### Read-Only
 

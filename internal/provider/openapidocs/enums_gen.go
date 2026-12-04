@@ -8,13 +8,13 @@ var AgentRoleValues = []string{"Owner", "Contributor", "Reader", "MetadataReader
 
 var CancellationTypeValues = []string{"AfterCurrent", "ImmediateKill"}
 
-var ColorTargetTypeValues = []string{"Stack", "Namespace", "Module"}
+var ColorTargetTypeValues = []string{"Namespace", "Module"}
 
 var DefinitionInputTypeValues = []string{"StackId", "StackName", "NamespaceId", "NamespaceName", "ModuleId", "ModuleName", "SourceRevision", "SourceUrl", "SourceSubdirectory"}
 
 var DiagnosisCategoryValues = []string{"Unknown", "ProviderTransient", "ProviderAuth", "ModuleCode", "Configuration", "StateDrift", "Dependency", "Quota", "DeclinedApproval", "ExternalMutation"}
 
-var FavoriteTargetTypeValues = []string{"Stack", "Namespace", "Module"}
+var FavoriteTargetTypeValues = []string{"Namespace", "Module"}
 
 var GroupMemberDiscriminatorValues = []string{"Base", "User", "ServicePrincipal", "Group"}
 
@@ -42,13 +42,19 @@ var ModuleRoleValues = []string{"Owner", "Contributor", "Reader", "MetadataReade
 
 var NamespaceInputUsageModeValues = []string{"UseIfSelected", "UseByDefault"}
 
-var NamespaceRoleValues = []string{"Owner", "Contributor", "Reader", "MetadataReader", "ModuleCreator", "IdentityAccessManager", "JobManager"}
+var NamespaceRoleValues = []string{"Owner", "Contributor", "Reader", "MetadataReader", "ModuleCreator", "IdentityAccessManager", "JobManager", "NestedNamespaceCreator"}
 
 var NamespaceTriggerBehaviourValues = []string{"DoNotTrigger", "TriggerAllImmediately"}
 
-var OrganizationRoleValues = []string{"Owner", "Contributor", "Reader", "StackCreator", "IdentityAccessManager", "IdentityAccessMetadataReader", "JobManager", "SourceChangeNotifier", "SubscriptionManager", "StackContributor", "StackReader", "StackMetadataReader", "RunnerCreator", "RunnerContributor", "RunnerReader", "AgentCreator", "AgentContributor", "AgentReader", "SourceRefresherPreselectionCreator", "SourceRefresherPreselectionContributor", "SourceRefresherPreselectionReader", "IntegrationCreator", "IntegrationContributor", "IntegrationReader", "StateStoreCreator", "StateStoreContributor", "StateStoreReader"}
+var OrderedOverridePolicyValues = []string{"Forbidden", "OnlyStricter"}
+
+var OrganizationRoleValues = []string{"Owner", "Contributor", "Reader", "StackCreator", "IdentityAccessManager", "IdentityAccessMetadataReader", "JobManager", "SourceChangeNotifier", "SubscriptionManager", "StackContributor", "StackReader", "StackMetadataReader", "RunnerCreator", "RunnerContributor", "RunnerReader", "AgentCreator", "AgentContributor", "AgentReader", "SourceRefresherPreselectionCreator", "SourceRefresherPreselectionContributor", "SourceRefresherPreselectionReader", "IntegrationCreator", "IntegrationContributor", "IntegrationReader", "StateStoreCreator", "StateStoreContributor", "StateStoreReader", "NamespaceCreator", "NamespaceContributor", "NamespaceReader", "NamespaceMetadataReader"}
+
+var OutputRestrictionExemptionValues = []string{"OwnNamespaceAndDescendants", "OwnNamespace", "Nobody"}
 
 var OutputSetDownstreamRestrictionValues = []string{"All", "SensitiveOnly"}
+
+var OverridePolicyValues = []string{"Forbidden"}
 
 var PolicyEvaluateOnValues = []string{"ApplyAndDestroy", "ApplyOnly", "DestroyOnly"}
 

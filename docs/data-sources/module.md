@@ -11,7 +11,7 @@ Look up an existing Module by Namespace and name to obtain its ID. Returns name,
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.Reader`, `Organization.StackContributor`, `Organization.StackMetadataReader`, `Organization.StackReader`, `Stack.Contributor`, `Stack.MetadataReader`, `Stack.Owner`, `Stack.Reader`, `Namespace.Contributor`, `Namespace.MetadataReader`, `Namespace.Owner`, `Namespace.Reader`, `Module.MetadataReader`, `Module.Owner`, `Module.Reader`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceMetadataReader`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Organization.StackContributor`, `Organization.StackMetadataReader`, `Organization.StackReader`, `Namespace.Contributor`, `Namespace.MetadataReader`, `Namespace.Owner`, `Namespace.Reader`, `Module.MetadataReader`, `Module.Owner`, `Module.Reader`
 
 
 ## Example Usage

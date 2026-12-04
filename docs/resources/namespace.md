@@ -11,7 +11,7 @@ Manages a Namespace in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Organization.StackContributor`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
@@ -32,8 +32,7 @@ resource "snapcd_namespace" "mynamespace" {
 
 ### Required
 
-- `name` (String) Name of the Namespace. Must be unique in combination with `stack_id`.
-- `stack_id` (String) ID of the Namespace's parent Stack.
+- `name` (String) Name of the Namespace. Must be unique among the Namespaces with the same parent.
 
 ### Optional
 
@@ -46,11 +45,14 @@ resource "snapcd_namespace" "mynamespace" {
 - `default_engine` (String) Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
 - `default_state_migration_approval_threshold` (Number) The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible.
 - `default_trigger_path_filter_enabled` (Boolean) Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
-- `trigger_behaviour_on_modified` (String) Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Stack to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'.
+- `parent_namespace_id` (String) ID of the Namespace this one sits inside. Leave unset for a Namespace at the top level.
+- `stack_id` (String, Deprecated) Deprecated. Use `parent_namespace_id` with the same value.
+- `trigger_behaviour_on_modified` (String) Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Namespace and the Namespaces below it to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'.
 
 ### Read-Only
 
 - `id` (String) Unique ID of the Namespace
+- `number` (Number) A short number for the Namespace, assigned when it is created and never changed.
 
 ## Import
 

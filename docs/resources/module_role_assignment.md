@@ -11,7 +11,7 @@ Manages a Module Role Assignment in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Stack.IdentityAccessManager`, `Stack.Owner`, `Namespace.IdentityAccessManager`, `Namespace.Owner`, `Module.IdentityAccessManager`, `Module.Owner`
+Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Namespace.IdentityAccessManager`, `Namespace.Owner`, `Module.IdentityAccessManager`, `Module.Owner`
 
 
 ## Example Usage

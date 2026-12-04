@@ -11,7 +11,7 @@ Manages a Stack Role Assignment in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Stack.IdentityAccessManager`, `Stack.Owner`
+Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Namespace.IdentityAccessManager`, `Namespace.Owner`
 
 
 ## Example Usage
