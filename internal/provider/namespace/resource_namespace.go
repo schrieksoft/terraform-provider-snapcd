@@ -63,41 +63,41 @@ func (r *namespaceResource) Configure(_ context.Context, req resource.ConfigureR
 
 // ! Category: Namespace
 type namespaceModel struct {
-	Name                                      types.String `tfsdk:"name"`
-	Id                                        types.String `tfsdk:"id"`
-	StackId                                   types.String `tfsdk:"stack_id"`
-	ParentNamespaceId                         types.String `tfsdk:"parent_namespace_id"`
-	Number                                    types.Int64  `tfsdk:"number"`
-	DefaultEngine                             types.String `tfsdk:"default_engine"`
-	DefaultApplyApprovalThreshold             types.Int64  `tfsdk:"default_apply_approval_threshold"`
-	DefaultDestroyApprovalThreshold           types.Int64  `tfsdk:"default_destroy_approval_threshold"`
-	DefaultStateMigrationApprovalThreshold    types.Int64  `tfsdk:"default_state_migration_approval_threshold"`
-	DefaultApprovalTimeoutMinutes             types.Int64  `tfsdk:"default_approval_timeout_minutes"`
-	DefaultCleanInitEnabled                   types.Bool   `tfsdk:"default_clean_init_enabled"`
-	DefaultTriggerPathFilterEnabled           types.Bool   `tfsdk:"default_trigger_path_filter_enabled"`
-	DefaultDriftCheckEnabled                  types.Bool   `tfsdk:"default_drift_check_enabled"`
-	DefaultDriftCheckIntervalMinutes          types.Int64  `tfsdk:"default_drift_check_interval_minutes"`
-	TriggerBehaviourOnModified                types.String `tfsdk:"trigger_behaviour_on_modified"`
-	DefaultOutputSetDownstreamRestriction     types.String `tfsdk:"default_output_set_downstream_restriction"`
-	DefaultOutputRestrictionExemption         types.String `tfsdk:"default_output_restriction_exemption"`
-	IgnoreInheritedExtraFiles                 types.Bool   `tfsdk:"ignore_inherited_extra_files"`
-	IgnoreInheritedFlags                      types.Bool   `tfsdk:"ignore_inherited_flags"`
-	IgnoreInheritedHooks                      types.Bool   `tfsdk:"ignore_inherited_hooks"`
-	IgnoreInheritedPolicies                   types.Bool   `tfsdk:"ignore_inherited_policies"`
-	IgnoreInheritedMissions                   types.Bool   `tfsdk:"ignore_inherited_missions"`
-	IgnoreInheritedIntegrationEvents          types.Bool   `tfsdk:"ignore_inherited_integration_events"`
-	IgnoreInheritedTriggerPaths               types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
-	OverrideOnCleanInitEnabled                types.String `tfsdk:"override_on_clean_init_enabled"`
-	OverrideOnTriggerPathFilterEnabled        types.String `tfsdk:"override_on_trigger_path_filter_enabled"`
-	OverrideOnApplyApprovalThreshold          types.String `tfsdk:"override_on_apply_approval_threshold"`
-	OverrideOnDestroyApprovalThreshold        types.String `tfsdk:"override_on_destroy_approval_threshold"`
-	OverrideOnStateMigrationApprovalThreshold types.String `tfsdk:"override_on_state_migration_approval_threshold"`
-	OverrideOnDriftCheckEnabled               types.String `tfsdk:"override_on_drift_check_enabled"`
-	OverrideOnOutputSetDownstreamRestriction  types.String `tfsdk:"override_on_output_set_downstream_restriction"`
-	OverrideOnOutputRestrictionExemption      types.String `tfsdk:"override_on_output_restriction_exemption"`
-	OverrideOnApprovalTimeoutMinutes          types.String `tfsdk:"override_on_approval_timeout_minutes"`
-	OverrideOnEngine                          types.String `tfsdk:"override_on_engine"`
-	OverrideOnDriftCheckIntervalMinutes       types.String `tfsdk:"override_on_drift_check_interval_minutes"`
+	Name                                              types.String `tfsdk:"name"`
+	Id                                                types.String `tfsdk:"id"`
+	StackId                                           types.String `tfsdk:"stack_id"`
+	ParentNamespaceId                                 types.String `tfsdk:"parent_namespace_id"`
+	Number                                            types.Int64  `tfsdk:"number"`
+	DefaultEngine                                     types.String `tfsdk:"default_engine"`
+	DefaultApplyApprovalThreshold                     types.Int64  `tfsdk:"default_apply_approval_threshold"`
+	DefaultDestroyApprovalThreshold                   types.Int64  `tfsdk:"default_destroy_approval_threshold"`
+	DefaultStateMigrationApprovalThreshold            types.Int64  `tfsdk:"default_state_migration_approval_threshold"`
+	DefaultApprovalTimeoutMinutes                     types.Int64  `tfsdk:"default_approval_timeout_minutes"`
+	DefaultCleanInitEnabled                           types.Bool   `tfsdk:"default_clean_init_enabled"`
+	DefaultTriggerPathFilterEnabled                   types.Bool   `tfsdk:"default_trigger_path_filter_enabled"`
+	DefaultDriftCheckEnabled                          types.Bool   `tfsdk:"default_drift_check_enabled"`
+	DefaultDriftCheckIntervalMinutes                  types.Int64  `tfsdk:"default_drift_check_interval_minutes"`
+	TriggerBehaviourOnModified                        types.String `tfsdk:"trigger_behaviour_on_modified"`
+	DefaultOutputSetDownstreamRestriction             types.String `tfsdk:"default_output_set_downstream_restriction"`
+	DefaultOutputSetDownstreamRestrictionExemption    types.String `tfsdk:"default_output_set_downstream_restriction_exemption"`
+	IgnoreInheritedExtraFiles                         types.Bool   `tfsdk:"ignore_inherited_extra_files"`
+	IgnoreInheritedFlags                              types.Bool   `tfsdk:"ignore_inherited_flags"`
+	IgnoreInheritedHooks                              types.Bool   `tfsdk:"ignore_inherited_hooks"`
+	IgnoreInheritedPolicies                           types.Bool   `tfsdk:"ignore_inherited_policies"`
+	IgnoreInheritedMissions                           types.Bool   `tfsdk:"ignore_inherited_missions"`
+	IgnoreInheritedIntegrationEvents                  types.Bool   `tfsdk:"ignore_inherited_integration_events"`
+	IgnoreInheritedTriggerPaths                       types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
+	OverrideOnCleanInitEnabled                        types.String `tfsdk:"override_on_clean_init_enabled"`
+	OverrideOnTriggerPathFilterEnabled                types.String `tfsdk:"override_on_trigger_path_filter_enabled"`
+	OverrideOnApplyApprovalThreshold                  types.String `tfsdk:"override_on_apply_approval_threshold"`
+	OverrideOnDestroyApprovalThreshold                types.String `tfsdk:"override_on_destroy_approval_threshold"`
+	OverrideOnStateMigrationApprovalThreshold         types.String `tfsdk:"override_on_state_migration_approval_threshold"`
+	OverrideOnDriftCheckEnabled                       types.String `tfsdk:"override_on_drift_check_enabled"`
+	OverrideOnOutputSetDownstreamRestriction          types.String `tfsdk:"override_on_output_set_downstream_restriction"`
+	OverrideOnOutputSetDownstreamRestrictionExemption types.String `tfsdk:"override_on_output_set_downstream_restriction_exemption"`
+	OverrideOnApprovalTimeoutMinutes                  types.String `tfsdk:"override_on_approval_timeout_minutes"`
+	OverrideOnEngine                                  types.String `tfsdk:"override_on_engine"`
+	OverrideOnDriftCheckIntervalMinutes               types.String `tfsdk:"override_on_drift_check_interval_minutes"`
 }
 
 const (
@@ -204,12 +204,12 @@ func (r *namespaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				},
 				Description: openapidocs.NamespaceCreateDto_DefaultOutputSetDownstreamRestriction,
 			},
-			"default_output_restriction_exemption": schema.StringAttribute{
+			"default_output_set_downstream_restriction_exemption": schema.StringAttribute{
 				Optional: true,
 				Validators: []validator.String{
-					stringvalidator.OneOf(openapidocs.OutputRestrictionExemptionValues...),
+					stringvalidator.OneOf(openapidocs.OutputSetDownstreamRestrictionExemptionValues...),
 				},
-				Description: openapidocs.NamespaceCreateDto_DefaultOutputRestrictionExemption,
+				Description: openapidocs.NamespaceCreateDto_DefaultOutputSetDownstreamRestrictionExemption,
 			},
 			"ignore_inherited_extra_files": schema.BoolAttribute{
 				Optional:    true,
@@ -302,12 +302,12 @@ func (r *namespaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				},
 				Description: openapidocs.NamespaceCreateDto_OverrideOnOutputSetDownstreamRestriction,
 			},
-			"override_on_output_restriction_exemption": schema.StringAttribute{
+			"override_on_output_set_downstream_restriction_exemption": schema.StringAttribute{
 				Optional: true,
 				Validators: []validator.String{
 					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
 				},
-				Description: openapidocs.NamespaceCreateDto_OverrideOnOutputRestrictionExemption,
+				Description: openapidocs.NamespaceCreateDto_OverrideOnOutputSetDownstreamRestrictionExemption,
 			},
 			"override_on_approval_timeout_minutes": schema.StringAttribute{
 				Optional: true,

@@ -67,8 +67,8 @@ type stackModel struct {
 
 func (r *stackResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Stacks --- Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = \"All\" and default_output_restriction_exemption = \"OwnNamespaceAndDescendants\" on it to keep Outputs from leaving it, as a Stack does. Manages a Stack in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["Stack"],
-		DeprecationMessage:  "Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = \"All\" and default_output_restriction_exemption = \"OwnNamespaceAndDescendants\" on it to keep Outputs from leaving it, as a Stack does.",
+		MarkdownDescription: "Stacks --- Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = \"All\" and default_output_set_downstream_restriction_exemption = \"OwnNamespaceAndDescendants\" on it to keep Outputs from leaving it, as a Stack does. Manages a Stack in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["Stack"],
+		DeprecationMessage:  "Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = \"All\" and default_output_set_downstream_restriction_exemption = \"OwnNamespaceAndDescendants\" on it to keep Outputs from leaving it, as a Stack does.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

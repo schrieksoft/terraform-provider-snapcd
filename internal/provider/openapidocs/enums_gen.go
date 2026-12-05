@@ -50,9 +50,9 @@ var OrderedOverridePolicyValues = []string{"Forbidden", "OnlyStricter"}
 
 var OrganizationRoleValues = []string{"Owner", "Contributor", "Reader", "StackCreator", "IdentityAccessManager", "IdentityAccessMetadataReader", "JobManager", "SourceChangeNotifier", "SubscriptionManager", "StackContributor", "StackReader", "StackMetadataReader", "RunnerCreator", "RunnerContributor", "RunnerReader", "AgentCreator", "AgentContributor", "AgentReader", "SourceRefresherPreselectionCreator", "SourceRefresherPreselectionContributor", "SourceRefresherPreselectionReader", "IntegrationCreator", "IntegrationContributor", "IntegrationReader", "StateStoreCreator", "StateStoreContributor", "StateStoreReader", "NamespaceCreator", "NamespaceContributor", "NamespaceReader", "NamespaceMetadataReader"}
 
-var OutputRestrictionExemptionValues = []string{"OwnNamespaceAndDescendants", "OwnNamespace", "Nobody"}
-
 var OutputSetDownstreamRestrictionValues = []string{"All", "SensitiveOnly"}
+
+var OutputSetDownstreamRestrictionExemptionValues = []string{"OwnNamespaceAndDescendants", "OwnNamespace", "Nobody"}
 
 var OverridePolicyValues = []string{"Forbidden"}
 

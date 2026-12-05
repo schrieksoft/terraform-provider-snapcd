@@ -50,7 +50,7 @@ resource "snapcd_namespace" "this" {
   default_engine                               = "OpenTofu"
   override_on_engine                           = "Forbidden"
   default_output_set_downstream_restriction    = "SensitiveOnly"
-  default_output_restriction_exemption         = "OwnNamespace"
+  default_output_set_downstream_restriction_exemption         = "OwnNamespace"
   override_on_output_set_downstream_restriction = "Forbidden"
   ignore_inherited_hooks                       = true
 }
@@ -68,5 +68,5 @@ resource "snapcd_namespace" "was_stack" {
 
   // What a Stack did: its Modules' Outputs stay inside it unless they are supplied.
   default_output_set_downstream_restriction = "All"
-  default_output_restriction_exemption      = "OwnNamespaceAndDescendants"
+  default_output_set_downstream_restriction_exemption      = "OwnNamespaceAndDescendants"
 }`)

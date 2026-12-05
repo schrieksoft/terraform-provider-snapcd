@@ -79,7 +79,7 @@ func TestAccResourceModule_RenamedSwitch(t *testing.T) {
 					resource.TestCheckResourceAttr("snapcd_module.this", "ignore_namespace_hooks", "true"),
 					resource.TestCheckResourceAttr("snapcd_module.this", "ignore_inherited_hooks", "false"),
 					resource.TestCheckResourceAttr("snapcd_module.this", "ignore_inherited_policies", "true"),
-					resource.TestCheckResourceAttr("snapcd_module.this", "output_restriction_exemption", "OwnNamespace"),
+					resource.TestCheckResourceAttr("snapcd_module.this", "output_set_downstream_restriction_exemption", "OwnNamespace"),
 				),
 			},
 			{

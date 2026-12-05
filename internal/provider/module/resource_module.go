@@ -63,43 +63,43 @@ func (r *moduleResource) Metadata(ctx context.Context, req resource.MetadataRequ
 
 // ! Category: Module
 type moduleModel struct {
-	Id                                 types.String `tfsdk:"id"`
-	Name                               types.String `tfsdk:"name"`
-	NamespaceId                        types.String `tfsdk:"namespace_id"`
-	RunnerId                           types.String `tfsdk:"runner_id"`
-	SourceRevision                     types.String `tfsdk:"source_revision"`
-	SourceUrl                          types.String `tfsdk:"source_url"`
-	SourceSubdirectory                 types.String `tfsdk:"source_subdirectory"`
-	SourceType                         types.String `tfsdk:"source_type"`
-	SourceRevisionType                 types.String `tfsdk:"source_revision_type"`
-	OutputSetDownstreamRestriction     types.String `tfsdk:"output_set_downstream_restriction"`
-	RunnerInstanceName                 types.String `tfsdk:"runner_instance_name"`
-	Engine                             types.String `tfsdk:"engine"`
-	TriggerOnDefinitionChanged         types.Bool   `tfsdk:"trigger_on_definition_changed"`
-	TriggerOnUpstreamOutputChanged     types.Bool   `tfsdk:"trigger_on_upstream_output_changed"`
-	TriggerOnSourceChanged             types.Bool   `tfsdk:"trigger_on_source_changed"`
-	TriggerOnSourceChangedNotification types.Bool   `tfsdk:"trigger_on_source_changed_notification"`
-	ApplyApprovalThreshold             types.Int64  `tfsdk:"apply_approval_threshold"`
-	StateMigrationApprovalThreshold    types.Int64  `tfsdk:"state_migration_approval_threshold"`
-	DestroyApprovalThreshold           types.Int64  `tfsdk:"destroy_approval_threshold"`
-	ApprovalTimeoutMinutes             types.Int64  `tfsdk:"approval_timeout_minutes"`
-	CleanInitEnabled                   types.Bool   `tfsdk:"clean_init_enabled"`
-	TriggerPathFilterEnabled           types.Bool   `tfsdk:"trigger_path_filter_enabled"`
-	DriftCheckEnabled                  types.Bool   `tfsdk:"drift_check_enabled"`
-	DriftCheckIntervalMinutes          types.Int64  `tfsdk:"drift_check_interval_minutes"`
-	IgnoreNamespaceExtraFiles          types.Bool   `tfsdk:"ignore_namespace_extra_files"`
-	IgnoreNamespaceFlags               types.Bool   `tfsdk:"ignore_namespace_flags"`
-	IgnoreNamespaceHooks               types.Bool   `tfsdk:"ignore_namespace_hooks"`
-	IgnoreInheritedExtraFiles          types.Bool   `tfsdk:"ignore_inherited_extra_files"`
-	IgnoreInheritedFlags               types.Bool   `tfsdk:"ignore_inherited_flags"`
-	IgnoreInheritedHooks               types.Bool   `tfsdk:"ignore_inherited_hooks"`
-	IgnoreInheritedPolicies            types.Bool   `tfsdk:"ignore_inherited_policies"`
-	IgnoreInheritedMissions            types.Bool   `tfsdk:"ignore_inherited_missions"`
-	IgnoreInheritedIntegrationEvents   types.Bool   `tfsdk:"ignore_inherited_integration_events"`
-	IgnoreInheritedTriggerPaths        types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
-	OutputRestrictionExemption         types.String `tfsdk:"output_restriction_exemption"`
-	WaitForApplyDependencies           types.String `tfsdk:"wait_for_apply_dependencies"`
-	WaitForDestroyDependencies         types.String `tfsdk:"wait_for_destroy_dependencies"`
+	Id                                      types.String `tfsdk:"id"`
+	Name                                    types.String `tfsdk:"name"`
+	NamespaceId                             types.String `tfsdk:"namespace_id"`
+	RunnerId                                types.String `tfsdk:"runner_id"`
+	SourceRevision                          types.String `tfsdk:"source_revision"`
+	SourceUrl                               types.String `tfsdk:"source_url"`
+	SourceSubdirectory                      types.String `tfsdk:"source_subdirectory"`
+	SourceType                              types.String `tfsdk:"source_type"`
+	SourceRevisionType                      types.String `tfsdk:"source_revision_type"`
+	OutputSetDownstreamRestriction          types.String `tfsdk:"output_set_downstream_restriction"`
+	RunnerInstanceName                      types.String `tfsdk:"runner_instance_name"`
+	Engine                                  types.String `tfsdk:"engine"`
+	TriggerOnDefinitionChanged              types.Bool   `tfsdk:"trigger_on_definition_changed"`
+	TriggerOnUpstreamOutputChanged          types.Bool   `tfsdk:"trigger_on_upstream_output_changed"`
+	TriggerOnSourceChanged                  types.Bool   `tfsdk:"trigger_on_source_changed"`
+	TriggerOnSourceChangedNotification      types.Bool   `tfsdk:"trigger_on_source_changed_notification"`
+	ApplyApprovalThreshold                  types.Int64  `tfsdk:"apply_approval_threshold"`
+	StateMigrationApprovalThreshold         types.Int64  `tfsdk:"state_migration_approval_threshold"`
+	DestroyApprovalThreshold                types.Int64  `tfsdk:"destroy_approval_threshold"`
+	ApprovalTimeoutMinutes                  types.Int64  `tfsdk:"approval_timeout_minutes"`
+	CleanInitEnabled                        types.Bool   `tfsdk:"clean_init_enabled"`
+	TriggerPathFilterEnabled                types.Bool   `tfsdk:"trigger_path_filter_enabled"`
+	DriftCheckEnabled                       types.Bool   `tfsdk:"drift_check_enabled"`
+	DriftCheckIntervalMinutes               types.Int64  `tfsdk:"drift_check_interval_minutes"`
+	IgnoreNamespaceExtraFiles               types.Bool   `tfsdk:"ignore_namespace_extra_files"`
+	IgnoreNamespaceFlags                    types.Bool   `tfsdk:"ignore_namespace_flags"`
+	IgnoreNamespaceHooks                    types.Bool   `tfsdk:"ignore_namespace_hooks"`
+	IgnoreInheritedExtraFiles               types.Bool   `tfsdk:"ignore_inherited_extra_files"`
+	IgnoreInheritedFlags                    types.Bool   `tfsdk:"ignore_inherited_flags"`
+	IgnoreInheritedHooks                    types.Bool   `tfsdk:"ignore_inherited_hooks"`
+	IgnoreInheritedPolicies                 types.Bool   `tfsdk:"ignore_inherited_policies"`
+	IgnoreInheritedMissions                 types.Bool   `tfsdk:"ignore_inherited_missions"`
+	IgnoreInheritedIntegrationEvents        types.Bool   `tfsdk:"ignore_inherited_integration_events"`
+	IgnoreInheritedTriggerPaths             types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
+	OutputSetDownstreamRestrictionExemption types.String `tfsdk:"output_set_downstream_restriction_exemption"`
+	WaitForApplyDependencies                types.String `tfsdk:"wait_for_apply_dependencies"`
+	WaitForDestroyDependencies              types.String `tfsdk:"wait_for_destroy_dependencies"`
 }
 
 func (r *moduleResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -248,12 +248,12 @@ func (r *moduleResource) Schema(ctx context.Context, req resource.SchemaRequest,
 				Description: openapidocs.ModuleCreateDto_IgnoreInheritedTriggerPaths,
 				Default:     booldefault.StaticBool(false),
 			},
-			"output_restriction_exemption": schema.StringAttribute{
+			"output_set_downstream_restriction_exemption": schema.StringAttribute{
 				Optional: true,
 				Validators: []validator.String{
-					stringvalidator.OneOf(openapidocs.OutputRestrictionExemptionValues...),
+					stringvalidator.OneOf(openapidocs.OutputSetDownstreamRestrictionExemptionValues...),
 				},
-				Description: openapidocs.ModuleCreateDto_OutputRestrictionExemption,
+				Description: openapidocs.ModuleCreateDto_OutputSetDownstreamRestrictionExemption,
 			},
 			"engine": schema.StringAttribute{
 				Optional: true,

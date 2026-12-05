@@ -49,7 +49,7 @@ resource "snapcd_module" "this" {
   source_revision               = "main"
   trigger_on_definition_changed = false
   output_set_downstream_restriction = "SensitiveOnly"
-  output_restriction_exemption  = "OwnNamespace"
+  output_set_downstream_restriction_exemption  = "OwnNamespace"
   ignore_inherited_policies     = true
   `+line+`
 }
