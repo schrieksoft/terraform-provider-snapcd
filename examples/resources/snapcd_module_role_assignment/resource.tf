@@ -1,11 +1,6 @@
 
-data "snapcd_stack" "mystack" {
-  name = "MyStack"
-}
-
 data "snapcd_namespace" "mynamespace" {
-  stack_id = data.snapcd_stack.mystack.id
-  name     = "MyNamespace"
+  name = "MyNamespace"
 }
 
 data "snapcd_module" "mymodule" {

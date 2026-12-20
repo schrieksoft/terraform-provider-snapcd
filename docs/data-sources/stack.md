@@ -2,16 +2,16 @@
 page_title: "snapcd_stack Data Source - snapcd"
 subcategory: "Stacks"
 description: |-
-  Look up an existing Stack by name to obtain its ID. Returns name and ID only.
+  Deprecated. Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level. Look up an existing Stack by name to obtain its ID. Returns name and ID only.
 ---
 
 # snapcd_stack (Data Source)
 
-Look up an existing Stack by name to obtain its ID. Returns name and ID only.
+Deprecated. Use the snapcd_namespace data source with name alone, which finds a Namespace at the top level. Look up an existing Stack by name to obtain its ID. Returns name and ID only.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.Reader`, `Organization.StackContributor`, `Organization.StackMetadataReader`, `Organization.StackReader`, `Stack.Contributor`, `Stack.MetadataReader`, `Stack.Owner`, `Stack.Reader`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.NamespaceMetadataReader`, `Organization.NamespaceReader`, `Organization.Owner`, `Organization.Reader`, `Namespace.Contributor`, `Namespace.MetadataReader`, `Namespace.Owner`, `Namespace.Reader`
 
 
 ## Example Usage

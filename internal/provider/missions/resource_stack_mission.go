@@ -67,7 +67,8 @@ type stackMissionModel struct {
 
 func (r *stackMissionResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Missions --- Manages a stack-scoped Mission in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackMission"],
+		MarkdownDescription: "Missions --- Deprecated. Use snapcd_namespace_mission, with the id the Stack had as namespace_id. A moved block keeps the Mission. Manages a stack-scoped Mission in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackMission"],
+		DeprecationMessage:  "Use snapcd_namespace_mission, with the id the Stack had as namespace_id. A moved block keeps the Mission.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

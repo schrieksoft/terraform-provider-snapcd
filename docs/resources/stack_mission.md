@@ -2,16 +2,16 @@
 page_title: "snapcd_stack_mission Resource - snapcd"
 subcategory: "Missions"
 description: |-
-  Manages a stack-scoped Mission in Snap CD.
+  Deprecated. Use snapcd_namespace_mission, with the id the Stack had as namespace_id. A moved block keeps the Mission. Manages a stack-scoped Mission in Snap CD.
 ---
 
 # snapcd_stack_mission (Resource)
 
-Manages a stack-scoped Mission in Snap CD.
+Deprecated. Use snapcd_namespace_mission, with the id the Stack had as namespace_id. A moved block keeps the Mission. Manages a stack-scoped Mission in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`
+Any of: `Organization.AgentContributor`, `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

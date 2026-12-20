@@ -11,19 +11,14 @@ Manages a Module Role Assignment in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Stack.IdentityAccessManager`, `Stack.Owner`, `Namespace.IdentityAccessManager`, `Namespace.Owner`, `Module.IdentityAccessManager`, `Module.Owner`
+Any of: `Organization.IdentityAccessManager`, `Organization.Owner`, `Namespace.IdentityAccessManager`, `Namespace.Owner`, `Module.IdentityAccessManager`, `Module.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "MyStack"
-}
-
 data "snapcd_namespace" "mynamespace" {
-  stack_id = data.snapcd_stack.mystack.id
-  name     = "MyNamespace"
+  name = "MyNamespace"
 }
 
 data "snapcd_module" "mymodule" {

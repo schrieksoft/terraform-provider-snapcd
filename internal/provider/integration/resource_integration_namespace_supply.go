@@ -1,6 +1,7 @@
 package integration
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
 
 	"fmt"
@@ -57,9 +58,10 @@ func (r *integrationNamespaceSupplyResource) Metadata(ctx context.Context, req r
 
 // ! Category: Integration
 type integrationNamespaceSupplyModel struct {
-	Id            types.String `tfsdk:"id"`
-	NamespaceId   types.String `tfsdk:"namespace_id"`
-	IntegrationId types.String `tfsdk:"integration_id"`
+	Id                     types.String `tfsdk:"id"`
+	NamespaceId            types.String `tfsdk:"namespace_id"`
+	IntegrationId          types.String `tfsdk:"integration_id"`
+	InheritedByDescendants types.Bool   `tfsdk:"inherited_by_descendants"`
 }
 
 func (r *integrationNamespaceSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -76,6 +78,12 @@ func (r *integrationNamespaceSupplyResource) Schema(ctx context.Context, req res
 			"namespace_id": schema.StringAttribute{
 				Required:    true,
 				Description: openapidocs.IntegrationNamespaceSupplyCreateDto_NamespaceId,
+			},
+			"inherited_by_descendants": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.IntegrationNamespaceSupplyCreateDto_InheritedByDescendants,
+				Default:     booldefault.StaticBool(false),
 			},
 			"integration_id": schema.StringAttribute{
 				Required:    true,
@@ -225,4 +233,15 @@ func (r *integrationNamespaceSupplyResource) ImportState(ctx context.Context, re
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+var _ resource.ResourceWithMoveState = (*integrationNamespaceSupplyResource)(nil)
+
+func (r *integrationNamespaceSupplyResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack supply reached every Namespace in the Stack, so it is one that descendants inherit.
+		utils.MoveFrom("snapcd_integration_stack_supply", IntegrationStackSupplyResource(), func(from integrationStackSupplyModel) integrationNamespaceSupplyModel {
+			return integrationNamespaceSupplyModel{Id: from.Id, NamespaceId: from.StackId, IntegrationId: from.IntegrationId, InheritedByDescendants: types.BoolValue(true)}
+		}),
+	}
 }

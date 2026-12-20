@@ -12,7 +12,10 @@ import (
 	snapcd "terraform-provider-snapcd/client"
 	utils "terraform-provider-snapcd/utils"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -55,22 +58,40 @@ func (d *namespaceDataSource) Metadata(ctx context.Context, req datasource.Metad
 
 func (d *namespaceDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Namespaces --- Look up an existing Namespace by Stack and name to obtain its ID. Returns name, ID and Stack ID only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["Namespace"],
+		MarkdownDescription: "Namespaces --- Look up an existing Namespace to obtain its ID: by `number`, by `name` at the top level, or by `name` inside `parent_namespace_id`. Returns name and ID only." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["Namespace"],
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:    true,
 				Description: openapidocs.NamespaceMetadataReadDto_Id,
 			},
 			"name": schema.StringAttribute{
-				Required:    true,
-				Description: openapidocs.NamespaceMetadataReadDto_Name,
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceMetadataReadDto_Name + " Set this or `number`. Alone it finds a Namespace at the top level; with `parent_namespace_id` it finds one inside that Namespace.",
 				Validators: []validator.String{
 					validators.NotBlank(),
+					stringvalidator.ExactlyOneOf(path.MatchRoot("number")),
+				},
+			},
+			"number": schema.Int64Attribute{
+				Optional:    true,
+				Description: openapidocs.NamespaceReadDto_Number + " Finds the Namespace wherever it sits.",
+				Validators: []validator.Int64{
+					int64validator.ConflictsWith(path.MatchRoot("parent_namespace_id"), path.MatchRoot("stack_id")),
+				},
+			},
+			"parent_namespace_id": schema.StringAttribute{
+				Optional:    true,
+				Description: "ID of the Namespace the one looked up sits inside.",
+				Validators: []validator.String{
+					validators.NotBlank(),
+					stringvalidator.ConflictsWith(path.MatchRoot("stack_id")),
 				},
 			},
 			"stack_id": schema.StringAttribute{
-				Required:    true,
-				Description: openapidocs.NamespaceMetadataReadDto_StackId,
+				Optional:           true,
+				Description:        "Deprecated. Use `parent_namespace_id` with the same value.",
+				DeprecationMessage: "Use parent_namespace_id with the same value. A Stack is now a Namespace with no parent.",
 				Validators: []validator.String{
 					validators.NotBlank(),
 				},
@@ -88,7 +109,22 @@ func (d *namespaceDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	result, httpError := d.client.Get(fmt.Sprintf("%s/Metadata/%s/%s", namespaceEndpoint, url.PathEscape(data.StackId.ValueString()), url.PathEscape(data.Name.ValueString())))
+	parent := data.ParentNamespaceId
+	if parent.IsNull() {
+		parent = data.StackId
+	}
+
+	var lookup string
+	switch {
+	case !data.Number.IsNull():
+		lookup = fmt.Sprintf("%s/Metadata/ByNumber/%d", namespaceEndpoint, data.Number.ValueInt64())
+	case !parent.IsNull():
+		lookup = fmt.Sprintf("%s/Metadata/%s/%s", namespaceEndpoint, url.PathEscape(parent.ValueString()), url.PathEscape(data.Name.ValueString()))
+	default:
+		lookup = fmt.Sprintf("%s/Metadata/Root/%s", namespaceEndpoint, url.PathEscape(data.Name.ValueString()))
+	}
+
+	result, httpError := d.client.Get(lookup)
 	var err error
 	if httpError != nil {
 		err = httpError.Error
@@ -101,7 +137,7 @@ func (d *namespaceDataSource) Read(ctx context.Context, req datasource.ReadReque
 		return
 	}
 
-	err = utils.JsonToPlan(result, &data)
+	err = utils.JsonToPlan(result, &data, []string{"stackid"})
 
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert map to struct: "+err.Error())
@@ -114,7 +150,9 @@ func (d *namespaceDataSource) Read(ctx context.Context, req datasource.ReadReque
 // Name and ID only: a data source exists to resolve an ID, and narrowing it to metadata
 // means a principal who may only discover the resource can still use it.
 type namespaceMetadataModel struct {
-	Name    types.String `tfsdk:"name"`
-	Id      types.String `tfsdk:"id"`
-	StackId types.String `tfsdk:"stack_id"`
+	Name              types.String `tfsdk:"name"`
+	Id                types.String `tfsdk:"id"`
+	Number            types.Int64  `tfsdk:"number"`
+	ParentNamespaceId types.String `tfsdk:"parent_namespace_id"`
+	StackId           types.String `tfsdk:"stack_id"`
 }

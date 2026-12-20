@@ -17,13 +17,8 @@ Any of: `Organization.Owner`, `Organization.RunnerContributor`, `Runner.Contribu
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "default"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_runner" "myrunner" {
@@ -33,6 +28,9 @@ data "snapcd_runner" "myrunner" {
 resource "snapcd_runner_namespace_supply" "myrunner_mynamespace" {
   runner_id    = data.snapcd_runner.myrunner.id
   namespace_id = snapcd_namespace.mynamespace.id
+
+  // Also reaches the Modules in every Namespace below this one.
+  inherited_by_descendants = true
 }
 ```
 
@@ -43,6 +41,10 @@ resource "snapcd_runner_namespace_supply" "myrunner_mynamespace" {
 
 - `namespace_id` (String) ID of the Namespace to which the Runner is assigned.
 - `runner_id` (String) ID of the Runner that is assigned to the Namespace.
+
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
 
 ### Read-Only
 

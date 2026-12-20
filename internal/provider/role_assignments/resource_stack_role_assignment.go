@@ -68,7 +68,8 @@ type stackRoleAssignmentModel struct {
 
 func (r *stackRoleAssignmentResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: `Role Assignments --- Manages a Stack Role Assignment in Snap CD.` + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackRoleAssignment"],
+		MarkdownDescription: `Role Assignments --- Deprecated. Use snapcd_namespace_role_assignment, with the id the Stack had as namespace_id. A moved block keeps the assignment. The role NamespaceCreator is named NestedNamespaceCreator there. Manages a Stack Role Assignment in Snap CD.` + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackRoleAssignment"],
+		DeprecationMessage:  "Use snapcd_namespace_role_assignment, with the id the Stack had as namespace_id. A moved block keeps the assignment. The role NamespaceCreator is named NestedNamespaceCreator there.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

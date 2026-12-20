@@ -2,12 +2,12 @@
 page_title: "snapcd_runner_stack_supply Resource - snapcd"
 subcategory: "Runners"
 description: |-
-  Manages a Runner Stack Supply in Snap CD.
+  Deprecated. Use snapcd_runner_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages a Runner Stack Supply in Snap CD.
 ---
 
 # snapcd_runner_stack_supply (Resource)
 
-Manages a Runner Stack Supply in Snap CD.
+Deprecated. Use snapcd_runner_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages a Runner Stack Supply in Snap CD.
 
 ## Required permissions
 

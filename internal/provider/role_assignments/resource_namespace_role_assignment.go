@@ -284,3 +284,18 @@ func (r *namespaceRoleAssignmentResource) ImportState(ctx context.Context, req r
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*namespaceRoleAssignmentResource)(nil)
+
+func (r *namespaceRoleAssignmentResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// The server keeps a Stack role as the Namespace role of the same name, except this one.
+		utils.MoveFrom("snapcd_stack_role_assignment", StackRoleAssignmentResource(), func(from stackRoleAssignmentModel) namespaceRoleAssignmentModel {
+			role := from.RoleName
+			if role.ValueString() == "NamespaceCreator" {
+				role = types.StringValue("NestedNamespaceCreator")
+			}
+			return namespaceRoleAssignmentModel{Id: from.Id, NamespaceId: from.StackId, PrincipalId: from.PrincipalId, PrincipalDiscriminator: from.PrincipalDiscriminator, RoleName: role}
+		}),
+	}
+}

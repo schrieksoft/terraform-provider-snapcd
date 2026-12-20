@@ -1,15 +1,9 @@
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "producers" {
-  name     = "producers"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "producers"
 }
 
 resource "snapcd_namespace" "consumers" {
-  name     = "consumers"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "consumers"
 }
 
 data "snapcd_runner" "myrunner" {

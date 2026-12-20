@@ -1,6 +1,7 @@
 package output
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
 
 	"fmt"
@@ -57,9 +58,10 @@ func (r *outputSetNamespaceSupplyResource) Metadata(ctx context.Context, req res
 }
 
 type outputSetNamespaceSupplyModel struct {
-	Id       types.String `tfsdk:"id"`
-	ModuleId types.String `tfsdk:"module_id"`
-	ConsumingNamespaceId types.String `tfsdk:"consuming_namespace_id"`
+	Id                     types.String `tfsdk:"id"`
+	ModuleId               types.String `tfsdk:"module_id"`
+	ConsumingNamespaceId   types.String `tfsdk:"consuming_namespace_id"`
+	InheritedByDescendants types.Bool   `tfsdk:"inherited_by_descendants"`
 }
 
 func (r *outputSetNamespaceSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -80,6 +82,12 @@ func (r *outputSetNamespaceSupplyResource) Schema(ctx context.Context, req resou
 			"consuming_namespace_id": schema.StringAttribute{
 				Required:    true,
 				Description: openapidocs.OutputSetNamespaceSupplyCreateDto_ConsumingNamespaceId,
+			},
+			"inherited_by_descendants": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.OutputSetNamespaceSupplyCreateDto_InheritedByDescendants,
+				Default:     booldefault.StaticBool(false),
 			},
 		},
 	}

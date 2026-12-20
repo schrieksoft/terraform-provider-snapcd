@@ -11,19 +11,28 @@ Manages a Namespace in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
+// A Namespace at the top level.
+resource "snapcd_namespace" "mynamespace" {
+  name = "mynamespace"
 }
 
-resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+// A Namespace inside it. Modules here take their defaults, inputs and supplies from both.
+resource "snapcd_namespace" "payments" {
+  name                = "payments"
+  parent_namespace_id = snapcd_namespace.mynamespace.id
+}
+
+// A default that the Namespaces and Modules below may raise, but not lower.
+resource "snapcd_namespace" "production" {
+  name                                 = "production"
+  default_apply_approval_threshold     = 2
+  override_on_apply_approval_threshold = "OnlyStricter"
 }
 ```
 
@@ -32,8 +41,7 @@ resource "snapcd_namespace" "mynamespace" {
 
 ### Required
 
-- `name` (String) Name of the Namespace. Must be unique in combination with `stack_id`.
-- `stack_id` (String) ID of the Namespace's parent Stack.
+- `name` (String) Name of the Namespace. Must be unique among the Namespaces with the same parent.
 
 ### Optional
 
@@ -44,13 +52,36 @@ resource "snapcd_namespace" "mynamespace" {
 - `default_drift_check_enabled` (Boolean) Setting this to true will periodically trigger an Apply job to check for drift in the deployed infrastructure. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
 - `default_drift_check_interval_minutes` (Number) The number of minutes between drift checks. If not set, the system default (24 hours) is used. Note that irrespective of what is set here, these those will not be fired more regularly than the minimum internal as defined by your subscription tier. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
 - `default_engine` (String) Determines which binary will be used during deployment. Must be one of 'OpenTofu', 'Terraform' or 'Pulumi'. Setting this to 'OpenTofu' will use `tofu`. Setting it to 'Terraform' will use `terraform`. Setting this to 'Pulumi' will use `pulumi`. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
+- `default_output_set_downstream_restriction` (String) What Modules below this Namespace give to consumers outside it. Must be 'All' or 'SensitiveOnly'. Unset places no restriction. Must be one of 'All', 'SensitiveOnly'.
+- `default_output_set_downstream_restriction_exemption` (String) Who the downstream restriction does not apply to. 'OwnNamespace' exempts consumers in this Namespace, 'OwnNamespaceAndDescendants' also exempts those below it, 'Nobody' exempts no one. Unset takes the value from the Namespaces above it. Must be one of 'OwnNamespaceAndDescendants', 'OwnNamespace', 'Nobody'.
 - `default_state_migration_approval_threshold` (Number) The number of Users (or Service Principals) that need to approve before a state migration (a split or transfer job) pushes state. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself. If set neither on Module nor on Namespace then a threshold of 1 is used, since the push is irreversible.
 - `default_trigger_path_filter_enabled` (Boolean) Defaults to 'false'. If 'true', Modules in this Namespace with `trigger_on_source_changed` only fire when a commit actually changes their watched directories instead of on every commit to the tracked source. All modules in this Namespace will use this value, unless explicitly overriden on the Module itself.
-- `trigger_behaviour_on_modified` (String) Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Stack to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'.
+- `ignore_inherited_extra_files` (Boolean) If this is set to true, any Extra Files inherited from the Namespaces above this one will not be used.
+- `ignore_inherited_flags` (Boolean) If this is set to true, any Flags inherited from the Namespaces above this one will not be used.
+- `ignore_inherited_hooks` (Boolean) If this is set to true, any Hooks inherited from the Namespaces above this one will not be used.
+- `ignore_inherited_integration_events` (Boolean) If this is set to true, any Integration Events inherited from the Namespaces above this one will not fire.
+- `ignore_inherited_missions` (Boolean) If this is set to true, any Missions inherited from the Namespaces above this one will not match.
+- `ignore_inherited_policies` (Boolean) If this is set to true, any Policies inherited from the Namespaces above this one will not be evaluated.
+- `ignore_inherited_trigger_paths` (Boolean) If this is set to true, any Additional Trigger Paths inherited from the Namespaces above this one will not apply.
+- `override_on_apply_approval_threshold` (String) Whether a Namespace or Module below this one may set its own 'Apply' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_approval_timeout_minutes` (String) Whether a Namespace or Module below this one may set its own approval timeout. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'.
+- `override_on_clean_init_enabled` (String) Whether a Namespace or Module below this one may set its own clean-init setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_destroy_approval_threshold` (String) Whether a Namespace or Module below this one may set its own 'Destroy' approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_drift_check_enabled` (String) Whether a Namespace or Module below this one may set its own drift check setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_drift_check_interval_minutes` (String) Whether a Namespace or Module below this one may set its own drift check interval. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'.
+- `override_on_engine` (String) Whether a Namespace or Module below this one may set its own engine. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden'.
+- `override_on_output_set_downstream_restriction` (String) Whether a Namespace or Module below this one may set its own downstream output restriction. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that withholds more. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_output_set_downstream_restriction_exemption` (String) Whether a Namespace or Module below this one may set its own output restriction exemption. 'Forbidden' uses this Namespace's value throughout its subtree; 'OnlyStricter' allows one that exempts fewer consumers. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_state_migration_approval_threshold` (String) Whether a Namespace or Module below this one may set its own state migration approval threshold. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `override_on_trigger_path_filter_enabled` (String) Whether a Namespace or Module below this one may set its own path-scoped triggering setting. 'Forbidden' uses this Namespace's value throughout its subtree. Must be one of 'Forbidden', 'OnlyStricter'.
+- `parent_namespace_id` (String) ID of the Namespace this one sits inside. Leave unset for a Namespace at the top level.
+- `stack_id` (String, Deprecated) Deprecated. Use `parent_namespace_id` with the same value.
+- `trigger_behaviour_on_modified` (String) Behaviour with respect to applying modules within the Namespace if any of the fields on the Namespace resource (or any of its Param, Env Var or Extra File resources) has changed. Must be one of 'TriggerAllImmediately' or 'DoNotTrigger'. Setting to 'TriggerAllImmediately' will trigger *all* Modules within the Namespace and the Namespaces below it to run an apply Job simultaneously. Setting to 'DoNotTrigger' will do nothing. The default (and recommended) setting is 'DoNotTrigger'.
 
 ### Read-Only
 
 - `id` (String) Unique ID of the Namespace
+- `number` (Number) A short number for the Namespace, assigned when it is created and never changed.
 
 ## Import
 

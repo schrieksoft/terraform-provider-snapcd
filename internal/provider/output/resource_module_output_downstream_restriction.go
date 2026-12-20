@@ -57,8 +57,8 @@ func (r *moduleOutputDownstreamRestrictionResource) Metadata(ctx context.Context
 }
 
 type moduleOutputDownstreamRestrictionModel struct {
-	Id       types.String `tfsdk:"id"`
-	ModuleId types.String `tfsdk:"module_id"`
+	Id         types.String `tfsdk:"id"`
+	ModuleId   types.String `tfsdk:"module_id"`
 	OutputName types.String `tfsdk:"output_name"`
 }
 

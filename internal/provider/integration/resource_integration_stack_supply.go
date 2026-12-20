@@ -64,7 +64,8 @@ type integrationStackSupplyModel struct {
 
 func (r *integrationStackSupplyResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Integrations --- Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["IntegrationStackSupply"],
+		MarkdownDescription: "Integrations --- Deprecated. Use snapcd_integration_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply. Manages an Integration Stack Supply in Snap CD. Supplies the integration to every module under the given stack." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["IntegrationStackSupply"],
+		DeprecationMessage:  "Use snapcd_integration_namespace_supply with inherited_by_descendants = true, and the id the Stack had as namespace_id. A moved block keeps the supply.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

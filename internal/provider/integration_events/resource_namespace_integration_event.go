@@ -243,3 +243,13 @@ func (r *namespaceIntegrationEventResource) ImportState(ctx context.Context, req
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
+
+var _ resource.ResourceWithMoveState = (*namespaceIntegrationEventResource)(nil)
+
+func (r *namespaceIntegrationEventResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		utils.MoveFrom("snapcd_stack_integration_event", StackIntegrationEventResource(), func(from stackIntegrationEventModel) namespaceIntegrationEventModel {
+			return namespaceIntegrationEventModel{Id: from.Id, NamespaceId: from.StackId, IntegrationId: from.IntegrationId, Trigger: from.Trigger, Template: from.Template, Filter: from.Filter, IsDisabled: from.IsDisabled}
+		}),
+	}
+}

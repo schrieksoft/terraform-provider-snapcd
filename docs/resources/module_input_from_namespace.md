@@ -2,28 +2,23 @@
 page_title: "snapcd_module_input_from_namespace Resource - snapcd"
 subcategory: "Module Inputs"
 description: |-
-  Manages a Module Input (From Namespace) in Snap CD.
+  Deprecated. This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name. Manages a Module Input (From Namespace) in Snap CD.
 ---
 
 # snapcd_module_input_from_namespace (Resource)
 
-Manages a Module Input (From Namespace) in Snap CD.
+Deprecated. This no longer has any effect and can be removed. A Module receives the inputs of the Namespaces above it without selecting them. Where this gave the input another name, declare a Module input under that name. Manages a Module Input (From Namespace) in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_runner" "myrunner" {
@@ -67,7 +62,7 @@ resource "snapcd_module_input_from_namespace" "myparam" {
 - `input_kind` (String) The kind of input. Must be one of 'Param', 'EnvVar'.
 - `module_id` (String) ID of the Module Input's parent Module.
 - `name` (String) Name of the Module Input. Must be unique in combination with `moduleId`.
-- `namespace_input_id` (String) Id of the Namespace Input to pull take as input.
+- `namespace_input_id` (String) Id of a Namespace Input. No longer has any effect: a Module receives every input declared on its Namespace and on the Namespaces above it, under the input's own name, without selecting it. Accepted and stored so that existing clients keep working.
 
 ### Read-Only
 

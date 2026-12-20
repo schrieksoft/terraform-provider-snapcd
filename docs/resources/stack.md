@@ -2,16 +2,16 @@
 page_title: "snapcd_stack Resource - snapcd"
 subcategory: "Stacks"
 description: |-
-  Manages a Stack in Snap CD.
+  Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = "All" and default_output_set_downstream_restriction_exemption = "OwnNamespaceAndDescendants" on it to keep Outputs from leaving it, as a Stack does. Manages a Stack in Snap CD.
 ---
 
 # snapcd_stack (Resource)
 
-Manages a Stack in Snap CD.
+Deprecated. Use snapcd_namespace with no parent_namespace_id. A moved block from snapcd_stack to snapcd_namespace keeps the Stack and everything in it. Set default_output_set_downstream_restriction = "All" and default_output_set_downstream_restriction_exemption = "OwnNamespaceAndDescendants" on it to keep Outputs from leaving it, as a Stack does. Manages a Stack in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

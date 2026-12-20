@@ -11,19 +11,14 @@ Manages a Module Input (From Definition) in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 data "snapcd_runner" "myrunner" {
@@ -54,7 +49,7 @@ resource "snapcd_module_input_from_definition" "mypparam" {
 
 ### Required
 
-- `definition_name` (String) Name of the Definition from which to get take the input. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'.
+- `definition_name` (String) Name of the Definition from which to take the input. `StackId` and `StackName` are deprecated; they give the id and the name of the top-level Namespace. Must be one of 'StackId', 'StackName', 'NamespaceId', 'NamespaceName', 'ModuleId', 'ModuleName', 'SourceRevision', 'SourceUrl', 'SourceSubdirectory'.
 - `input_kind` (String) The kind of input. Must be one of 'Param', 'EnvVar'.
 - `module_id` (String) ID of the Module Input's parent Module.
 - `name` (String) Name of the Module Input. Must be unique in combination with `moduleId`.

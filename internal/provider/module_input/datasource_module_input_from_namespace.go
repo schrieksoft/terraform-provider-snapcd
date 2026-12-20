@@ -55,7 +55,8 @@ func (d *moduleInputFromNamespaceDataSource) Metadata(ctx context.Context, req d
 
 func (d *moduleInputFromNamespaceDataSource) Schema(ctx context.Context, req datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Module Inputs --- Use this data source to access information about an existing Module Input (From Namespace) in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["ModuleInputFromNamespace"],
+		MarkdownDescription: "Module Inputs --- Deprecated. A Module no longer selects Namespace inputs, so there is nothing for this to look up in new configurations. Use this data source to access information about an existing Module Input (From Namespace) in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.DataSourceMetadataPermissions["ModuleInputFromNamespace"],
+		DeprecationMessage:  "A Module no longer selects Namespace inputs, so there is nothing for this to look up in new configurations.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed:    true,

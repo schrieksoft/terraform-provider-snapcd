@@ -69,7 +69,8 @@ type stackIntegrationEventModel struct {
 
 func (r *stackIntegrationEventResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Integration Events --- Manages a stack-scoped Integration Event in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackIntegrationEvent"],
+		MarkdownDescription: "Integration Events --- Deprecated. Use snapcd_namespace_integration_event, with the id the Stack had as namespace_id. A moved block keeps the Integration Event. Manages a stack-scoped Integration Event in Snap CD." + "\n\n## Required permissions\n\n" + openapidocs.ResourcePermissions["StackIntegrationEvent"],
+		DeprecationMessage:  "Use snapcd_namespace_integration_event, with the id the Stack had as namespace_id. A moved block keeps the Integration Event.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Computed: true,

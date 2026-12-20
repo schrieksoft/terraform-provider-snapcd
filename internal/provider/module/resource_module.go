@@ -63,35 +63,43 @@ func (r *moduleResource) Metadata(ctx context.Context, req resource.MetadataRequ
 
 // ! Category: Module
 type moduleModel struct {
-	Id                                 types.String `tfsdk:"id"`
-	Name                               types.String `tfsdk:"name"`
-	NamespaceId                        types.String `tfsdk:"namespace_id"`
-	RunnerId                           types.String `tfsdk:"runner_id"`
-	SourceRevision                     types.String `tfsdk:"source_revision"`
-	SourceUrl                          types.String `tfsdk:"source_url"`
-	SourceSubdirectory                 types.String `tfsdk:"source_subdirectory"`
-	SourceType                         types.String `tfsdk:"source_type"`
-	SourceRevisionType                 types.String `tfsdk:"source_revision_type"`
-	OutputSetDownstreamRestriction     types.String `tfsdk:"output_set_downstream_restriction"`
-	RunnerInstanceName                 types.String `tfsdk:"runner_instance_name"`
-	Engine                             types.String `tfsdk:"engine"`
-	TriggerOnDefinitionChanged         types.Bool   `tfsdk:"trigger_on_definition_changed"`
-	TriggerOnUpstreamOutputChanged     types.Bool   `tfsdk:"trigger_on_upstream_output_changed"`
-	TriggerOnSourceChanged             types.Bool   `tfsdk:"trigger_on_source_changed"`
-	TriggerOnSourceChangedNotification types.Bool   `tfsdk:"trigger_on_source_changed_notification"`
-	ApplyApprovalThreshold             types.Int64  `tfsdk:"apply_approval_threshold"`
-	StateMigrationApprovalThreshold    types.Int64  `tfsdk:"state_migration_approval_threshold"`
-	DestroyApprovalThreshold           types.Int64  `tfsdk:"destroy_approval_threshold"`
-	ApprovalTimeoutMinutes             types.Int64  `tfsdk:"approval_timeout_minutes"`
-	CleanInitEnabled                   types.Bool   `tfsdk:"clean_init_enabled"`
-	TriggerPathFilterEnabled           types.Bool   `tfsdk:"trigger_path_filter_enabled"`
-	DriftCheckEnabled                  types.Bool   `tfsdk:"drift_check_enabled"`
-	DriftCheckIntervalMinutes          types.Int64  `tfsdk:"drift_check_interval_minutes"`
-	IgnoreNamespaceExtraFiles          types.Bool   `tfsdk:"ignore_namespace_extra_files"`
-	IgnoreNamespaceFlags               types.Bool   `tfsdk:"ignore_namespace_flags"`
-	IgnoreNamespaceHooks               types.Bool   `tfsdk:"ignore_namespace_hooks"`
-	WaitForApplyDependencies           types.String `tfsdk:"wait_for_apply_dependencies"`
-	WaitForDestroyDependencies         types.String `tfsdk:"wait_for_destroy_dependencies"`
+	Id                                      types.String `tfsdk:"id"`
+	Name                                    types.String `tfsdk:"name"`
+	NamespaceId                             types.String `tfsdk:"namespace_id"`
+	RunnerId                                types.String `tfsdk:"runner_id"`
+	SourceRevision                          types.String `tfsdk:"source_revision"`
+	SourceUrl                               types.String `tfsdk:"source_url"`
+	SourceSubdirectory                      types.String `tfsdk:"source_subdirectory"`
+	SourceType                              types.String `tfsdk:"source_type"`
+	SourceRevisionType                      types.String `tfsdk:"source_revision_type"`
+	OutputSetDownstreamRestriction          types.String `tfsdk:"output_set_downstream_restriction"`
+	RunnerInstanceName                      types.String `tfsdk:"runner_instance_name"`
+	Engine                                  types.String `tfsdk:"engine"`
+	TriggerOnDefinitionChanged              types.Bool   `tfsdk:"trigger_on_definition_changed"`
+	TriggerOnUpstreamOutputChanged          types.Bool   `tfsdk:"trigger_on_upstream_output_changed"`
+	TriggerOnSourceChanged                  types.Bool   `tfsdk:"trigger_on_source_changed"`
+	TriggerOnSourceChangedNotification      types.Bool   `tfsdk:"trigger_on_source_changed_notification"`
+	ApplyApprovalThreshold                  types.Int64  `tfsdk:"apply_approval_threshold"`
+	StateMigrationApprovalThreshold         types.Int64  `tfsdk:"state_migration_approval_threshold"`
+	DestroyApprovalThreshold                types.Int64  `tfsdk:"destroy_approval_threshold"`
+	ApprovalTimeoutMinutes                  types.Int64  `tfsdk:"approval_timeout_minutes"`
+	CleanInitEnabled                        types.Bool   `tfsdk:"clean_init_enabled"`
+	TriggerPathFilterEnabled                types.Bool   `tfsdk:"trigger_path_filter_enabled"`
+	DriftCheckEnabled                       types.Bool   `tfsdk:"drift_check_enabled"`
+	DriftCheckIntervalMinutes               types.Int64  `tfsdk:"drift_check_interval_minutes"`
+	IgnoreNamespaceExtraFiles               types.Bool   `tfsdk:"ignore_namespace_extra_files"`
+	IgnoreNamespaceFlags                    types.Bool   `tfsdk:"ignore_namespace_flags"`
+	IgnoreNamespaceHooks                    types.Bool   `tfsdk:"ignore_namespace_hooks"`
+	IgnoreInheritedExtraFiles               types.Bool   `tfsdk:"ignore_inherited_extra_files"`
+	IgnoreInheritedFlags                    types.Bool   `tfsdk:"ignore_inherited_flags"`
+	IgnoreInheritedHooks                    types.Bool   `tfsdk:"ignore_inherited_hooks"`
+	IgnoreInheritedPolicies                 types.Bool   `tfsdk:"ignore_inherited_policies"`
+	IgnoreInheritedMissions                 types.Bool   `tfsdk:"ignore_inherited_missions"`
+	IgnoreInheritedIntegrationEvents        types.Bool   `tfsdk:"ignore_inherited_integration_events"`
+	IgnoreInheritedTriggerPaths             types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
+	OutputSetDownstreamRestrictionExemption types.String `tfsdk:"output_set_downstream_restriction_exemption"`
+	WaitForApplyDependencies                types.String `tfsdk:"wait_for_apply_dependencies"`
+	WaitForDestroyDependencies              types.String `tfsdk:"wait_for_destroy_dependencies"`
 }
 
 func (r *moduleResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -178,22 +186,74 @@ func (r *moduleResource) Schema(ctx context.Context, req resource.SchemaRequest,
 				Description: openapidocs.ModuleCreateDto_DriftCheckIntervalMinutes,
 			},
 			"ignore_namespace_extra_files": schema.BoolAttribute{
-				Optional:    true,
-				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceExtraFiles,
-				Default:     booldefault.StaticBool(false),
+				Optional:           true,
+				Computed:           true,
+				Description:        "Deprecated. Use `ignore_inherited_extra_files`. The switch is on when either is true.",
+				DeprecationMessage: "Use ignore_inherited_extra_files.",
+				Default:            booldefault.StaticBool(false),
 			},
 			"ignore_namespace_flags": schema.BoolAttribute{
-				Optional:    true,
-				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceFlags,
-				Default:     booldefault.StaticBool(false),
+				Optional:           true,
+				Computed:           true,
+				Description:        "Deprecated. Use `ignore_inherited_flags`. The switch is on when either is true.",
+				DeprecationMessage: "Use ignore_inherited_flags.",
+				Default:            booldefault.StaticBool(false),
 			},
 			"ignore_namespace_hooks": schema.BoolAttribute{
+				Optional:           true,
+				Computed:           true,
+				Description:        "Deprecated. Use `ignore_inherited_hooks`. The switch is on when either is true.",
+				DeprecationMessage: "Use ignore_inherited_hooks.",
+				Default:            booldefault.StaticBool(false),
+			},
+			"ignore_inherited_extra_files": schema.BoolAttribute{
 				Optional:    true,
 				Computed:    true,
-				Description: openapidocs.ModuleCreateDto_IgnoreNamespaceHooks,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedExtraFiles,
 				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_flags": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedFlags,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_hooks": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedHooks,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_policies": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedPolicies,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_missions": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedMissions,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_integration_events": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedIntegrationEvents,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_trigger_paths": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.ModuleCreateDto_IgnoreInheritedTriggerPaths,
+				Default:     booldefault.StaticBool(false),
+			},
+			"output_set_downstream_restriction_exemption": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OutputSetDownstreamRestrictionExemptionValues...),
+				},
+				Description: openapidocs.ModuleCreateDto_OutputSetDownstreamRestrictionExemption,
 			},
 			"engine": schema.StringAttribute{
 				Optional: true,
@@ -279,7 +339,10 @@ func (r *moduleResource) Create(ctx context.Context, req resource.CreateRequest,
 		return
 	}
 
-	jsonMap, err := utils.PlanToJson(data, []string{"id"})
+	jsonMap, err := utils.PlanToJson(data, append([]string{"id"}, renamedSwitchOldNames...))
+	if err == nil {
+		sendRenamedSwitches(&data, jsonMap)
+	}
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -312,7 +375,9 @@ func (r *moduleResource) Create(ctx context.Context, req resource.CreateRequest,
 		return
 	}
 
+	before := data
 	err = utils.JsonToPlan(result, &data)
+	settleRenamedSwitches(&data, before)
 
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -353,7 +418,9 @@ func (r *moduleResource) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 
+	before := data
 	err = utils.JsonToPlan(result, &data)
+	settleRenamedSwitches(&data, before)
 
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -380,7 +447,10 @@ func (r *moduleResource) Update(ctx context.Context, req resource.UpdateRequest,
 
 	// Update API call logic
 
-	jsonMap, err := utils.PlanToJson(data)
+	jsonMap, err := utils.PlanToJson(data, renamedSwitchOldNames)
+	if err == nil {
+		sendRenamedSwitches(&data, jsonMap)
+	}
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -399,7 +469,9 @@ func (r *moduleResource) Update(ctx context.Context, req resource.UpdateRequest,
 		return
 	}
 
+	before := data
 	err = utils.JsonToPlan(result, &data)
+	settleRenamedSwitches(&data, before)
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -453,7 +525,9 @@ func (r *moduleResource) ImportState(ctx context.Context, req resource.ImportSta
 		return
 	}
 
+	before := data
 	err = utils.JsonToPlan(result, &data)
+	settleRenamedSwitches(&data, before)
 	if err != nil {
 		resp.Diagnostics.AddError(moduleDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -461,4 +535,45 @@ func (r *moduleResource) ImportState(ctx context.Context, req resource.ImportSta
 
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+// The three switches that were renamed. The old attributes are kept, and a switch is on when
+// either of its two attributes is true.
+type renamedSwitch struct {
+	jsonName string
+	old      *types.Bool
+	current  *types.Bool
+}
+
+func renamedSwitches(data *moduleModel) []renamedSwitch {
+	return []renamedSwitch{
+		{"IgnoreInheritedExtraFiles", &data.IgnoreNamespaceExtraFiles, &data.IgnoreInheritedExtraFiles},
+		{"IgnoreInheritedFlags", &data.IgnoreNamespaceFlags, &data.IgnoreInheritedFlags},
+		{"IgnoreInheritedHooks", &data.IgnoreNamespaceHooks, &data.IgnoreInheritedHooks},
+	}
+}
+
+var renamedSwitchOldNames = []string{"ignorenamespaceextrafiles", "ignorenamespaceflags", "ignorenamespacehooks"}
+
+// Sends each renamed switch once, under its current name.
+func sendRenamedSwitches(data *moduleModel, jsonMap map[string]interface{}) {
+	for _, s := range renamedSwitches(data) {
+		jsonMap[s.jsonName] = s.old.ValueBool() || s.current.ValueBool()
+	}
+}
+
+// Keeps the two attributes as they were where the server agrees with them, so neither shows a
+// difference. Where it does not, the current attribute takes the server's value.
+func settleRenamedSwitches(data *moduleModel, before moduleModel) {
+	settled := renamedSwitches(data)
+	for i, was := range renamedSwitches(&before) {
+		onServer := settled[i].current.ValueBool()
+		if (was.old.ValueBool() || was.current.ValueBool()) == onServer {
+			*settled[i].old = types.BoolValue(was.old.ValueBool())
+			*settled[i].current = types.BoolValue(was.current.ValueBool())
+			continue
+		}
+		*settled[i].old = types.BoolValue(false)
+		*settled[i].current = types.BoolValue(onServer)
+	}
 }

@@ -57,9 +57,9 @@ func (r *outputModuleSupplyResource) Metadata(ctx context.Context, req resource.
 }
 
 type outputModuleSupplyModel struct {
-	Id       types.String `tfsdk:"id"`
-	ModuleId types.String `tfsdk:"module_id"`
-	OutputName types.String `tfsdk:"output_name"`
+	Id                types.String `tfsdk:"id"`
+	ModuleId          types.String `tfsdk:"module_id"`
+	OutputName        types.String `tfsdk:"output_name"`
 	ConsumingModuleId types.String `tfsdk:"consuming_module_id"`
 }
 

@@ -111,7 +111,7 @@ resource "snapcd_agent" "this" {
 
 var StackSecretDebugDataSourceDelta = `
 data "snapcd_stack_secret" "debug" {
-	name 	  = "debug"
+	name 	  = "debug-top-level"
     stack_id = data.snapcd_stack.debug.id
 }
 `
@@ -129,7 +129,6 @@ data "snapcd_stack" "debug" {
 var NamespaceDebugDataSourceDelta = `
 data "snapcd_namespace" "debug" {
   name = "debug"
-  stack_id = data.snapcd_stack.debug.id
 }
 `
 

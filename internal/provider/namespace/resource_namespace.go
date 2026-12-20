@@ -1,15 +1,20 @@
 package namespace
 
 import (
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"terraform-provider-snapcd/internal/provider/openapidocs"
+	"terraform-provider-snapcd/internal/provider/stack"
 
 	"fmt"
+	"strings"
 
 	"context"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -58,19 +63,41 @@ func (r *namespaceResource) Configure(_ context.Context, req resource.ConfigureR
 
 // ! Category: Namespace
 type namespaceModel struct {
-	Name                                   types.String `tfsdk:"name"`
-	Id                                     types.String `tfsdk:"id"`
-	StackId                                types.String `tfsdk:"stack_id"`
-	DefaultEngine                          types.String `tfsdk:"default_engine"`
-	DefaultApplyApprovalThreshold          types.Int64  `tfsdk:"default_apply_approval_threshold"`
-	DefaultDestroyApprovalThreshold        types.Int64  `tfsdk:"default_destroy_approval_threshold"`
-	DefaultStateMigrationApprovalThreshold types.Int64  `tfsdk:"default_state_migration_approval_threshold"`
-	DefaultApprovalTimeoutMinutes          types.Int64  `tfsdk:"default_approval_timeout_minutes"`
-	DefaultCleanInitEnabled                types.Bool   `tfsdk:"default_clean_init_enabled"`
-	DefaultTriggerPathFilterEnabled        types.Bool   `tfsdk:"default_trigger_path_filter_enabled"`
-	DefaultDriftCheckEnabled               types.Bool   `tfsdk:"default_drift_check_enabled"`
-	DefaultDriftCheckIntervalMinutes       types.Int64  `tfsdk:"default_drift_check_interval_minutes"`
-	TriggerBehaviourOnModified             types.String `tfsdk:"trigger_behaviour_on_modified"`
+	Name                                              types.String `tfsdk:"name"`
+	Id                                                types.String `tfsdk:"id"`
+	StackId                                           types.String `tfsdk:"stack_id"`
+	ParentNamespaceId                                 types.String `tfsdk:"parent_namespace_id"`
+	Number                                            types.Int64  `tfsdk:"number"`
+	DefaultEngine                                     types.String `tfsdk:"default_engine"`
+	DefaultApplyApprovalThreshold                     types.Int64  `tfsdk:"default_apply_approval_threshold"`
+	DefaultDestroyApprovalThreshold                   types.Int64  `tfsdk:"default_destroy_approval_threshold"`
+	DefaultStateMigrationApprovalThreshold            types.Int64  `tfsdk:"default_state_migration_approval_threshold"`
+	DefaultApprovalTimeoutMinutes                     types.Int64  `tfsdk:"default_approval_timeout_minutes"`
+	DefaultCleanInitEnabled                           types.Bool   `tfsdk:"default_clean_init_enabled"`
+	DefaultTriggerPathFilterEnabled                   types.Bool   `tfsdk:"default_trigger_path_filter_enabled"`
+	DefaultDriftCheckEnabled                          types.Bool   `tfsdk:"default_drift_check_enabled"`
+	DefaultDriftCheckIntervalMinutes                  types.Int64  `tfsdk:"default_drift_check_interval_minutes"`
+	TriggerBehaviourOnModified                        types.String `tfsdk:"trigger_behaviour_on_modified"`
+	DefaultOutputSetDownstreamRestriction             types.String `tfsdk:"default_output_set_downstream_restriction"`
+	DefaultOutputSetDownstreamRestrictionExemption    types.String `tfsdk:"default_output_set_downstream_restriction_exemption"`
+	IgnoreInheritedExtraFiles                         types.Bool   `tfsdk:"ignore_inherited_extra_files"`
+	IgnoreInheritedFlags                              types.Bool   `tfsdk:"ignore_inherited_flags"`
+	IgnoreInheritedHooks                              types.Bool   `tfsdk:"ignore_inherited_hooks"`
+	IgnoreInheritedPolicies                           types.Bool   `tfsdk:"ignore_inherited_policies"`
+	IgnoreInheritedMissions                           types.Bool   `tfsdk:"ignore_inherited_missions"`
+	IgnoreInheritedIntegrationEvents                  types.Bool   `tfsdk:"ignore_inherited_integration_events"`
+	IgnoreInheritedTriggerPaths                       types.Bool   `tfsdk:"ignore_inherited_trigger_paths"`
+	OverrideOnCleanInitEnabled                        types.String `tfsdk:"override_on_clean_init_enabled"`
+	OverrideOnTriggerPathFilterEnabled                types.String `tfsdk:"override_on_trigger_path_filter_enabled"`
+	OverrideOnApplyApprovalThreshold                  types.String `tfsdk:"override_on_apply_approval_threshold"`
+	OverrideOnDestroyApprovalThreshold                types.String `tfsdk:"override_on_destroy_approval_threshold"`
+	OverrideOnStateMigrationApprovalThreshold         types.String `tfsdk:"override_on_state_migration_approval_threshold"`
+	OverrideOnDriftCheckEnabled                       types.String `tfsdk:"override_on_drift_check_enabled"`
+	OverrideOnOutputSetDownstreamRestriction          types.String `tfsdk:"override_on_output_set_downstream_restriction"`
+	OverrideOnOutputSetDownstreamRestrictionExemption types.String `tfsdk:"override_on_output_set_downstream_restriction_exemption"`
+	OverrideOnApprovalTimeoutMinutes                  types.String `tfsdk:"override_on_approval_timeout_minutes"`
+	OverrideOnEngine                                  types.String `tfsdk:"override_on_engine"`
+	OverrideOnDriftCheckIntervalMinutes               types.String `tfsdk:"override_on_drift_check_interval_minutes"`
 }
 
 const (
@@ -97,8 +124,23 @@ func (r *namespaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				Description: openapidocs.NamespaceCreateDto_Name,
 			},
 			"stack_id": schema.StringAttribute{
-				Required:    true,
-				Description: openapidocs.NamespaceCreateDto_StackId,
+				Optional:           true,
+				Description:        "Deprecated. Use `parent_namespace_id` with the same value.",
+				DeprecationMessage: "Use parent_namespace_id with the same value. A Stack is now a Namespace with no parent.",
+				Validators: []validator.String{
+					stringvalidator.ConflictsWith(path.MatchRoot("parent_namespace_id")),
+				},
+			},
+			"parent_namespace_id": schema.StringAttribute{
+				Optional:    true,
+				Description: openapidocs.NamespaceCreateDto_ParentNamespaceId,
+			},
+			"number": schema.Int64Attribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.Int64{
+					int64planmodifier.UseStateForUnknown(),
+				},
+				Description: openapidocs.NamespaceReadDto_Number,
 			},
 			"default_clean_init_enabled": schema.BoolAttribute{
 				Optional:    true,
@@ -155,6 +197,139 @@ func (r *namespaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				},
 				Default: stringdefault.StaticString("DoNotTrigger"),
 			},
+			"default_output_set_downstream_restriction": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OutputSetDownstreamRestrictionValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_DefaultOutputSetDownstreamRestriction,
+			},
+			"default_output_set_downstream_restriction_exemption": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OutputSetDownstreamRestrictionExemptionValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_DefaultOutputSetDownstreamRestrictionExemption,
+			},
+			"ignore_inherited_extra_files": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedExtraFiles,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_flags": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedFlags,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_hooks": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedHooks,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_policies": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedPolicies,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_missions": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedMissions,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_integration_events": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedIntegrationEvents,
+				Default:     booldefault.StaticBool(false),
+			},
+			"ignore_inherited_trigger_paths": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: openapidocs.NamespaceCreateDto_IgnoreInheritedTriggerPaths,
+				Default:     booldefault.StaticBool(false),
+			},
+			"override_on_clean_init_enabled": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnCleanInitEnabled,
+			},
+			"override_on_trigger_path_filter_enabled": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnTriggerPathFilterEnabled,
+			},
+			"override_on_apply_approval_threshold": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnApplyApprovalThreshold,
+			},
+			"override_on_destroy_approval_threshold": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnDestroyApprovalThreshold,
+			},
+			"override_on_state_migration_approval_threshold": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnStateMigrationApprovalThreshold,
+			},
+			"override_on_drift_check_enabled": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnDriftCheckEnabled,
+			},
+			"override_on_output_set_downstream_restriction": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnOutputSetDownstreamRestriction,
+			},
+			"override_on_output_set_downstream_restriction_exemption": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OrderedOverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnOutputSetDownstreamRestrictionExemption,
+			},
+			"override_on_approval_timeout_minutes": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnApprovalTimeoutMinutes,
+			},
+			"override_on_engine": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnEngine,
+			},
+			"override_on_drift_check_interval_minutes": schema.StringAttribute{
+				Optional: true,
+				Validators: []validator.String{
+					stringvalidator.OneOf(openapidocs.OverridePolicyValues...),
+				},
+				Description: openapidocs.NamespaceCreateDto_OverrideOnDriftCheckIntervalMinutes,
+			},
 		},
 	}
 }
@@ -169,7 +344,9 @@ func (r *namespaceResource) Create(ctx context.Context, req resource.CreateReque
 		return
 	}
 
-	jsonMap, err := utils.PlanToJson(data, []string{"id"})
+	namedByStack := !data.StackId.IsNull()
+
+	jsonMap, err := utils.PlanToJson(data, []string{"id", "number"})
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -195,6 +372,7 @@ func (r *namespaceResource) Create(ctx context.Context, req resource.CreateReque
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -215,6 +393,8 @@ func (r *namespaceResource) Read(ctx context.Context, req resource.ReadRequest, 
 		return
 	}
 
+	namedByStack := !data.StackId.IsNull()
+
 	// Read API call logic
 	result, httpError := r.client.Get(fmt.Sprintf("%s/%s", namespaceEndpoint, data.Id.ValueString()))
 	if httpError != nil && httpError.StatusCode == snapcd.Status441EntityNotFound {
@@ -234,6 +414,7 @@ func (r *namespaceResource) Read(ctx context.Context, req resource.ReadRequest, 
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
@@ -259,8 +440,9 @@ func (r *namespaceResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	// Update API call logic
+	namedByStack := !data.StackId.IsNull()
 
-	jsonMap, err := utils.PlanToJson(data)
+	jsonMap, err := utils.PlanToJson(data, []string{"number"})
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 	}
@@ -280,6 +462,7 @@ func (r *namespaceResource) Update(ctx context.Context, req resource.UpdateReque
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, namedByStack)
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -334,6 +517,7 @@ func (r *namespaceResource) ImportState(ctx context.Context, req resource.Import
 	}
 
 	err = utils.JsonToPlan(result, &data)
+	settleParent(&data, result, false)
 	if err != nil {
 		resp.Diagnostics.AddError(namespaceDefaultError, "Failed to convert json to plan: "+err.Error())
 		return
@@ -341,4 +525,41 @@ func (r *namespaceResource) ImportState(ctx context.Context, req resource.Import
 
 	// Save updated data into Terraform state
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
+}
+
+// The server answers with the parent under one name. It is kept in whichever attribute the
+// configuration used, so a configuration that still says stack_id shows no difference.
+func settleParent(data *namespaceModel, result map[string]interface{}, namedByStack bool) {
+	parent := types.StringNull()
+	for key, value := range result {
+		if text, ok := value.(string); ok && strings.EqualFold(key, "parentNamespaceId") {
+			parent = types.StringValue(text)
+		}
+	}
+
+	if namedByStack {
+		data.StackId = parent
+		data.ParentNamespaceId = types.StringNull()
+		return
+	}
+
+	data.StackId = types.StringNull()
+	data.ParentNamespaceId = parent
+}
+
+var _ resource.ResourceWithMoveState = (*namespaceResource)(nil)
+
+func (r *namespaceResource) MoveState(ctx context.Context) []resource.StateMover {
+	return []resource.StateMover{
+		// A Stack is the Namespace of the same id with no parent.
+		utils.MoveFrom("snapcd_stack", stack.StackResource(), func(from stackState) namespaceModel {
+			return namespaceModel{Id: from.Id, Name: from.Name, TriggerBehaviourOnModified: from.TriggerBehaviourOnModified}
+		}),
+	}
+}
+
+type stackState struct {
+	Name                       types.String `tfsdk:"name"`
+	Id                         types.String `tfsdk:"id"`
+	TriggerBehaviourOnModified types.String `tfsdk:"trigger_behaviour_on_modified"`
 }

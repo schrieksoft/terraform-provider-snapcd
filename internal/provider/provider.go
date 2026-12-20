@@ -127,7 +127,7 @@ func (p *snapcdProvider) Schema(_ context.Context, _ provider.SchemaRequest, res
 				Optional:    true,
 			},
 			"hold_modules": schema.BoolAttribute{
-				Description: "Hold the Modules this run creates or changes, and every Module in the Namespaces and Stacks it changes, so that none of their jobs start until the run has finished writing. The hold is kept alive by a heartbeat while the provider runs and lapses on its own shortly after it exits, so parallel applies touching the same Modules keep it alive together. Defaults to true. Can also be set via the SNAPCD_HOLD_MODULES environment variable.",
+				Description: "Hold the Modules this run creates or changes, and every Module in the Namespaces it changes, so that none of their jobs start until the run has finished writing. The hold is kept alive by a heartbeat while the provider runs and lapses on its own shortly after it exits, so parallel applies touching the same Modules keep it alive together. Defaults to true. Can also be set via the SNAPCD_HOLD_MODULES environment variable.",
 				Optional:    true,
 			},
 			"hold_modules_heartbeat_interval_seconds": schema.Int64Attribute{
@@ -540,6 +540,7 @@ func (p *snapcdProvider) DataSources(_ context.Context) []func() datasource.Data
 
 		module_input.ModuleInputFromLiteralDataSource,
 		module_input.ModuleInputFromDefinitionDataSource,
+		module_input.ModuleInputUnsetDataSource,
 		module_input.ModuleInputFromNamespaceDataSource,
 		module_input.ModuleInputFromOutputDataSource,
 		module_input.ModuleInputFromOutputSetDataSource,
@@ -547,6 +548,7 @@ func (p *snapcdProvider) DataSources(_ context.Context) []func() datasource.Data
 
 		namespace_input.NamespaceInputFromLiteralDataSource,
 		namespace_input.NamespaceInputFromDefinitionDataSource,
+		namespace_input.NamespaceInputUnsetDataSource,
 		namespace_input.NamespaceInputFromSecretDataSource,
 
 		secret.StackSecretDataSource,
@@ -592,6 +594,7 @@ func (p *snapcdProvider) Resources(_ context.Context) []func() resource.Resource
 
 		module_input.ModuleInputFromLiteralResource,
 		module_input.ModuleInputFromDefinitionResource,
+		module_input.ModuleInputUnsetResource,
 		module_input.ModuleInputFromNamespaceResource,
 		module_input.ModuleInputFromOutputResource,
 		module_input.ModuleInputFromOutputSetResource,
@@ -605,6 +608,7 @@ func (p *snapcdProvider) Resources(_ context.Context) []func() resource.Resource
 
 		namespace_input.NamespaceInputFromLiteralResource,
 		namespace_input.NamespaceInputFromDefinitionResource,
+		namespace_input.NamespaceInputUnsetResource,
 		namespace_input.NamespaceInputFromSecretResource,
 
 		role_assignments.OrganizationRoleAssignmentResource,

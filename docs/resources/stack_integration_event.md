@@ -2,16 +2,16 @@
 page_title: "snapcd_stack_integration_event Resource - snapcd"
 subcategory: "Integration Events"
 description: |-
-  Manages a stack-scoped Integration Event in Snap CD.
+  Deprecated. Use snapcd_namespace_integration_event, with the id the Stack had as namespace_id. A moved block keeps the Integration Event. Manages a stack-scoped Integration Event in Snap CD.
 ---
 
 # snapcd_stack_integration_event (Resource)
 
-Manages a stack-scoped Integration Event in Snap CD.
+Deprecated. Use snapcd_namespace_integration_event, with the id the Stack had as namespace_id. A moved block keeps the Integration Event. Manages a stack-scoped Integration Event in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`
+Any of: `Organization.Contributor`, `Organization.IntegrationContributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`
 
 
 ## Example Usage

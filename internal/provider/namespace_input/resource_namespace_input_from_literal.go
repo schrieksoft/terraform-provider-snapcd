@@ -97,8 +97,9 @@ func (r *namespaceInputFromLiteralResource) Schema(ctx context.Context, req reso
 				Description: openapidocs.NamespaceInputFromLiteralCreateDto_LiteralValue,
 			},
 			"usage_mode": schema.StringAttribute{
-				Optional: true,
-				Computed: true,
+				DeprecationMessage: "This no longer has any effect and can be removed. Every Namespace input reaches every Module in the Namespace and below it. To keep one from a Module or a Namespace, declare an unset input of the same name there.",
+				Optional:           true,
+				Computed:           true,
 				Validators: []validator.String{
 					stringvalidator.OneOf(openapidocs.NamespaceInputUsageModeValues...),
 				},

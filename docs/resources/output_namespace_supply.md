@@ -11,24 +11,18 @@ Manages an Output Namespace Supply in Snap CD.
 
 ## Required permissions
 
-Any of: `Organization.Contributor`, `Organization.Owner`, `Organization.StackContributor`, `Stack.Contributor`, `Stack.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
+Any of: `Organization.Contributor`, `Organization.NamespaceContributor`, `Organization.Owner`, `Namespace.Contributor`, `Namespace.Owner`, `Module.Owner`
 
 
 ## Example Usage
 
 ```terraform
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 resource "snapcd_namespace" "producers" {
-  name     = "producers"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "producers"
 }
 
 resource "snapcd_namespace" "consumers" {
-  name     = "consumers"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "consumers"
 }
 
 data "snapcd_runner" "myrunner" {
@@ -71,6 +65,10 @@ resource "snapcd_output_namespace_supply" "vpc_id_to_consumers" {
 - `consuming_namespace_id` (String) ID of the Namespace the Output is supplied to, reaching every Module in it. Must be unique in combination with `module_id` and `output_name`.
 - `module_id` (String) ID of the Module that produces the Output.
 - `output_name` (String) Name of the Output being supplied.
+
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
 
 ### Read-Only
 

@@ -20,6 +20,9 @@ Any of: `Organization.IntegrationContributor`, `Organization.Owner`, `Integratio
 resource "snapcd_integration_namespace_supply" "alerts" {
   integration_id = data.snapcd_integration.alerts.id
   namespace_id   = snapcd_namespace.example.id
+
+  // Also reaches the Modules in every Namespace below this one.
+  inherited_by_descendants = true
 }
 ```
 
@@ -30,6 +33,10 @@ resource "snapcd_integration_namespace_supply" "alerts" {
 
 - `integration_id` (String) ID of the Integration that is supplied to the Namespace.
 - `namespace_id` (String) ID of the Namespace the integration is supplied to.
+
+### Optional
+
+- `inherited_by_descendants` (Boolean) Whether the supply also reaches the Modules in every Namespace below this one. Defaults to `false`, which reaches only the Modules directly in the Namespace.
 
 ### Read-Only
 

@@ -1,14 +1,9 @@
-data "snapcd_stack" "mystack" {
-  name = "mystack"
-}
-
 data "snapcd_runner" "myrunner" {
   name = "myrunner"
 }
 
 resource "snapcd_namespace" "mynamespace" {
-  name     = "mynamespace"
-  stack_id = data.snapcd_stack.mystack.id
+  name = "mynamespace"
 }
 
 resource "snapcd_module" "mymodule" {
